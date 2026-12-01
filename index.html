@@ -72,6 +72,7 @@ input, select {
     border-radius: 9px;
     font-size: 15px;
     outline-color: #2563eb;
+    background: white;
 }
 
 button {
@@ -149,21 +150,28 @@ h2 {
     margin-bottom: 12px;
 }
 
-.formulario {
+.formulario, .auth-box, .perfil-box {
     background: white;
     padding: 22px;
     border-radius: 14px;
-    margin-top: 30px;
+    margin-top: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px #0000000b;
 }
 
 .formulario input,
-.formulario select {
+.formulario select,
+.perfil-box input,
+.perfil-box select {
     margin-bottom: 12px;
 }
 
-.formulario button { width: 100%; }
+.formulario button,
+.perfil-box button {
+    width: 100%;
+}
 
-#mensagem, #mensagemAuth {
+#mensagem, #mensagemAuth, #mensagemPerfil {
     margin-top: 14px;
     font-size: 14px;
     line-height: 1.5;
@@ -171,14 +179,6 @@ h2 {
 
 .sucesso { color: #15803d; }
 .erro { color: #dc2626; }
-
-.auth-box {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    margin-bottom: 30px;
-    box-shadow: 0 3px 12px #0000000b;
-}
 
 .auth-box p {
     color: #64748b;
@@ -218,6 +218,16 @@ h2 {
     color: #102d50;
 }
 
+#perfilBox {
+    display: none;
+}
+
+.perfil-box p {
+    color: #64748b;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
 footer {
     background: #102d50;
     color: #dbeafe;
@@ -248,8 +258,7 @@ footer {
     <p>Encontre oportunidades e prepare seu currículo gratuitamente.</p>
 
     <div class="busca">
-        <input id="pesquisa"
-               placeholder="Qual profissão você procura?">
+        <input id="pesquisa" placeholder="Qual profissão você procura?">
         <button onclick="buscarVagas()">Buscar vagas</button>
     </div>
 </section>
@@ -257,7 +266,6 @@ footer {
 <main class="container">
 
     <section class="auth-box">
-
         <h2>Entre ou crie sua conta</h2>
 
         <p>
@@ -267,19 +275,13 @@ footer {
 
         <div id="formAuth">
 
-            <input
-                type="email"
-                id="email"
-                placeholder="Seu e-mail"
-                autocomplete="email"
-            >
+            <input type="email" id="email"
+                   placeholder="Seu e-mail"
+                   autocomplete="email">
 
-            <input
-                type="password"
-                id="senha"
-                placeholder="Sua senha (mínimo 6 caracteres)"
-                autocomplete="current-password"
-            >
+            <input type="password" id="senha"
+                   placeholder="Sua senha (mínimo 6 caracteres)"
+                   autocomplete="current-password">
 
             <div class="auth-botoes">
 
@@ -288,39 +290,80 @@ footer {
                 </button>
 
                 <button id="botaoCadastrar"
-                        class="secundario"
-                        type="button">
+                        class="secundario" type="button">
                     Criar minha conta
                 </button>
 
                 <button id="botaoGoogle"
-                        class="google-btn"
-                        type="button">
+                        class="google-btn" type="button">
                     🌐 Entrar com Google
                 </button>
 
                 <button id="botaoRecuperar"
-                        class="secundario"
-                        type="button">
+                        class="secundario" type="button">
                     Esqueci minha senha
                 </button>
 
             </div>
-
         </div>
 
         <div id="areaUsuario">
-
             <p id="usuarioLogado"></p>
-
-            <button id="botaoSair" type="button">
-                Sair da conta
-            </button>
-
+            <button id="botaoSair" type="button">Sair da conta</button>
         </div>
 
         <div id="mensagemAuth" role="status"></div>
+    </section>
 
+    <!-- PERFIL DO CANDIDATO -->
+    <section class="perfil-box" id="perfilBox">
+
+        <h2>👤 Meu perfil profissional</h2>
+
+        <p>
+            Preencha seus dados para criar seu perfil no Emprego Fácil.
+            Suas informações serão salvas na sua conta.
+        </p>
+
+        <form id="formPerfil">
+
+            <input name="nome" id="perfilNome"
+                   placeholder="Nome completo"
+                   maxlength="100" required>
+
+            <input name="telefone" id="perfilTelefone"
+                   placeholder="Telefone"
+                   maxlength="30" required>
+
+            <input name="cidade" id="perfilCidade"
+                   placeholder="Cidade e estado"
+                   maxlength="100" required>
+
+            <input name="profissao" id="perfilProfissao"
+                   placeholder="Profissão desejada"
+                   maxlength="100" required>
+
+            <select name="escolaridade" id="perfilEscolaridade" required>
+                <option value="">Escolaridade</option>
+                <option>Ensino fundamental incompleto</option>
+                <option>Ensino fundamental completo</option>
+                <option>Ensino médio incompleto</option>
+                <option>Ensino médio completo</option>
+                <option>Ensino superior incompleto</option>
+                <option>Ensino superior completo</option>
+            </select>
+
+            <input name="experiencia" id="perfilExperiencia"
+                   placeholder="Experiência ou sem experiência"
+                   maxlength="500" required>
+
+            <button type="submit" id="botaoSalvarPerfil">
+                💾 Salvar meu perfil
+            </button>
+
+            <div id="mensagemPerfil" role="status"></div>
+
+        </form>
     </section>
 
     <h2>O que você precisa?</h2>
@@ -363,20 +406,16 @@ footer {
 
         <form id="formCurriculo">
 
-            <input name="nome"
-                   placeholder="Nome completo"
+            <input name="nome" placeholder="Nome completo"
                    maxlength="100" required>
 
-            <input name="telefone"
-                   placeholder="Telefone"
+            <input name="telefone" placeholder="Telefone"
                    maxlength="30" required>
 
-            <input name="cidade"
-                   placeholder="Cidade"
+            <input name="cidade" placeholder="Cidade"
                    maxlength="100" required>
 
-            <input name="profissao"
-                   placeholder="Profissão desejada"
+            <input name="profissao" placeholder="Profissão desejada"
                    maxlength="100" required>
 
             <select name="escolaridade" required>
@@ -400,7 +439,6 @@ footer {
             <div id="mensagem" role="status"></div>
 
         </form>
-
     </section>
 
 </main>
@@ -426,6 +464,14 @@ import {
     sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
 const firebaseConfig = {
     apiKey: "AIzaSyA7wsveRzzrmZoDrDBFaQPrdcb3hMogMRQ",
     authDomain: "emprego-facil-a1126.firebaseapp.com",
@@ -438,67 +484,46 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
+const db = getFirestore(app);
 
+const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({
     prompt: "select_account"
 });
 
 const emailInput = document.getElementById("email");
 const senhaInput = document.getElementById("senha");
-const mensagemAuth = document.getElementById("mensagemAuth");
 
 function mostrarMensagemAuth(texto, tipo = "") {
-    mensagemAuth.textContent = texto;
-    mensagemAuth.className = tipo;
+    const elemento = document.getElementById("mensagemAuth");
+    elemento.textContent = texto;
+    elemento.className = tipo;
+}
+
+function mostrarMensagemPerfil(texto, tipo = "") {
+    const elemento = document.getElementById("mensagemPerfil");
+    elemento.textContent = texto;
+    elemento.className = tipo;
 }
 
 function traduzirErro(erro) {
 
     const erros = {
-        "auth/email-already-in-use":
-            "Este e-mail já está cadastrado.",
-
-        "auth/invalid-email":
-            "Digite um e-mail válido.",
-
-        "auth/weak-password":
-            "A senha precisa ter pelo menos 6 caracteres.",
-
-        "auth/invalid-credential":
-            "E-mail ou senha incorretos.",
-
-        "auth/user-not-found":
-            "Não encontramos uma conta com esse e-mail.",
-
-        "auth/wrong-password":
-            "Senha incorreta.",
-
-        "auth/popup-blocked":
-            "O navegador bloqueou a janela de login. Permita pop-ups e tente novamente.",
-
-        "auth/popup-closed-by-user":
-            "A janela de login foi fechada antes de concluir.",
-
-        "auth/unauthorized-domain":
-            "Este domínio não está autorizado no Firebase.",
-
-        "auth/network-request-failed":
-            "Falha na conexão. Verifique sua internet.",
-
-        "auth/operation-not-allowed":
-            "O login com Google não está ativado no Firebase.",
-
-        "auth/account-exists-with-different-credential":
-            "Já existe uma conta com esse e-mail usando outro método de acesso.",
-
-        "auth/too-many-requests":
-            "Muitas tentativas. Aguarde um pouco e tente novamente."
+        "auth/email-already-in-use": "Este e-mail já está cadastrado.",
+        "auth/invalid-email": "Digite um e-mail válido.",
+        "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.",
+        "auth/invalid-credential": "E-mail ou senha incorretos.",
+        "auth/user-not-found": "Não encontramos uma conta com esse e-mail.",
+        "auth/wrong-password": "Senha incorreta.",
+        "auth/popup-blocked": "O navegador bloqueou a janela de login. Permita pop-ups e tente novamente.",
+        "auth/popup-closed-by-user": "A janela de login foi fechada antes de concluir.",
+        "auth/unauthorized-domain": "Este domínio não está autorizado no Firebase.",
+        "auth/network-request-failed": "Falha na conexão. Verifique sua internet.",
+        "auth/operation-not-allowed": "O login com Google não está ativado no Firebase.",
+        "auth/too-many-requests": "Muitas tentativas. Aguarde um pouco e tente novamente."
     };
 
-    return erros[erro.code] ||
-        erro.message ||
-        "Ocorreu um erro. Tente novamente.";
+    return erros[erro.code] || erro.message || "Ocorreu um erro. Tente novamente.";
 }
 
 // CADASTRO
@@ -509,30 +534,18 @@ document.getElementById("botaoCadastrar")
     const senha = senhaInput.value;
 
     if (!email || !senha) {
-        mostrarMensagemAuth(
-            "Informe seu e-mail e sua senha.",
-            "erro"
-        );
+        mostrarMensagemAuth("Informe seu e-mail e sua senha.", "erro");
         return;
     }
 
     try {
-
         mostrarMensagemAuth("Criando sua conta...");
 
-        await createUserWithEmailAndPassword(
-            auth,
-            email,
-            senha
-        );
+        await createUserWithEmailAndPassword(auth, email, senha);
 
-        mostrarMensagemAuth(
-            "Conta criada com sucesso!",
-            "sucesso"
-        );
+        mostrarMensagemAuth("Conta criada com sucesso!", "sucesso");
 
     } catch (erro) {
-
         mostrarMensagemAuth(traduzirErro(erro), "erro");
     }
 });
@@ -545,58 +558,35 @@ document.getElementById("botaoEntrar")
     const senha = senhaInput.value;
 
     if (!email || !senha) {
-        mostrarMensagemAuth(
-            "Informe seu e-mail e sua senha.",
-            "erro"
-        );
+        mostrarMensagemAuth("Informe seu e-mail e sua senha.", "erro");
         return;
     }
 
     try {
-
         mostrarMensagemAuth("Entrando...");
 
-        await signInWithEmailAndPassword(
-            auth,
-            email,
-            senha
-        );
+        await signInWithEmailAndPassword(auth, email, senha);
 
-        mostrarMensagemAuth(
-            "Login realizado com sucesso!",
-            "sucesso"
-        );
+        mostrarMensagemAuth("Login realizado com sucesso!", "sucesso");
 
     } catch (erro) {
-
         mostrarMensagemAuth(traduzirErro(erro), "erro");
     }
 });
 
-// LOGIN COM GOOGLE - POPUP
+// LOGIN COM GOOGLE
 document.getElementById("botaoGoogle")
 .addEventListener("click", async () => {
 
     try {
-
         mostrarMensagemAuth("Conectando com Google...");
 
-        const resultado = await signInWithPopup(
-            auth,
-            googleProvider
-        );
+        await signInWithPopup(auth, googleProvider);
 
-        mostrarMensagemAuth(
-            "Login Google realizado com sucesso!",
-            "sucesso"
-        );
+        mostrarMensagemAuth("Login Google realizado com sucesso!", "sucesso");
 
     } catch (erro) {
-
-        mostrarMensagemAuth(
-            traduzirErro(erro),
-            "erro"
-        );
+        mostrarMensagemAuth(traduzirErro(erro), "erro");
     }
 });
 
@@ -607,24 +597,15 @@ document.getElementById("botaoRecuperar")
     const email = emailInput.value.trim();
 
     if (!email) {
-        mostrarMensagemAuth(
-            "Digite seu e-mail primeiro.",
-            "erro"
-        );
+        mostrarMensagemAuth("Digite seu e-mail primeiro.", "erro");
         return;
     }
 
     try {
-
         await sendPasswordResetEmail(auth, email);
-
-        mostrarMensagemAuth(
-            "Enviamos um link de recuperação para seu e-mail.",
-            "sucesso"
-        );
+        mostrarMensagemAuth("Enviamos um link de recuperação para seu e-mail.", "sucesso");
 
     } catch (erro) {
-
         mostrarMensagemAuth(traduzirErro(erro), "erro");
     }
 });
@@ -634,40 +615,160 @@ document.getElementById("botaoSair")
 .addEventListener("click", async () => {
 
     try {
-
         await signOut(auth);
+        mostrarMensagemAuth("Você saiu da sua conta.", "sucesso");
 
-        mostrarMensagemAuth(
-            "Você saiu da sua conta.",
+    } catch (erro) {
+        mostrarMensagemAuth(traduzirErro(erro), "erro");
+    }
+});
+
+// CARREGAR PERFIL DO FIRESTORE
+async function carregarPerfil(usuario) {
+
+    const referencia = doc(db, "usuarios", usuario.uid);
+
+    try {
+
+        mostrarMensagemPerfil("Carregando seu perfil...");
+
+        const resultado = await getDoc(referencia);
+
+        const formulario = document.getElementById("formPerfil");
+
+        if (resultado.exists()) {
+
+            const dados = resultado.data();
+
+            document.getElementById("perfilNome").value = dados.nome || "";
+            document.getElementById("perfilTelefone").value = dados.telefone || "";
+            document.getElementById("perfilCidade").value = dados.cidade || "";
+            document.getElementById("perfilProfissao").value = dados.profissao || "";
+            document.getElementById("perfilEscolaridade").value = dados.escolaridade || "";
+            document.getElementById("perfilExperiencia").value = dados.experiencia || "";
+
+            mostrarMensagemPerfil("Seu perfil foi carregado.", "sucesso");
+
+        } else {
+
+            formulario.reset();
+
+            if (usuario.displayName) {
+                document.getElementById("perfilNome").value = usuario.displayName;
+            }
+
+            mostrarMensagemPerfil("Complete seus dados e salve seu perfil.");
+        }
+
+    } catch (erro) {
+
+        console.error("Erro ao carregar perfil:", erro);
+
+        mostrarMensagemPerfil(
+            "Não foi possível carregar o perfil. Verifique as regras do Firestore.",
+            "erro"
+        );
+    }
+}
+
+// SALVAR PERFIL NO FIRESTORE
+document.getElementById("formPerfil")
+.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const usuario = auth.currentUser;
+
+    if (!usuario) {
+        mostrarMensagemPerfil("Entre na sua conta para salvar o perfil.", "erro");
+        return;
+    }
+
+    const botao = document.getElementById("botaoSalvarPerfil");
+
+    const dados = {
+        nome: document.getElementById("perfilNome").value.trim(),
+        telefone: document.getElementById("perfilTelefone").value.trim(),
+        cidade: document.getElementById("perfilCidade").value.trim(),
+        profissao: document.getElementById("perfilProfissao").value.trim(),
+        escolaridade: document.getElementById("perfilEscolaridade").value,
+        experiencia: document.getElementById("perfilExperiencia").value.trim(),
+        email: usuario.email || "",
+        uid: usuario.uid,
+        atualizadoEm: serverTimestamp()
+    };
+
+    if (
+        !dados.nome ||
+        !dados.telefone ||
+        !dados.cidade ||
+        !dados.profissao ||
+        !dados.escolaridade ||
+        !dados.experiencia
+    ) {
+        mostrarMensagemPerfil("Preencha todos os campos.", "erro");
+        return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "Salvando...";
+
+    try {
+
+        await setDoc(
+            doc(db, "usuarios", usuario.uid),
+            dados,
+            { merge: true }
+        );
+
+        mostrarMensagemPerfil(
+            "Perfil salvo com sucesso! Seus dados estão no Firestore.",
             "sucesso"
         );
 
     } catch (erro) {
 
-        mostrarMensagemAuth(traduzirErro(erro), "erro");
+        console.error("Erro ao salvar perfil:", erro);
+
+        mostrarMensagemPerfil(
+            "Não foi possível salvar. Confira sua conexão e as regras do Firestore.",
+            "erro"
+        );
+
+    } finally {
+
+        botao.disabled = false;
+        botao.textContent = "💾 Salvar meu perfil";
     }
 });
 
 // ESTADO DA CONTA
-onAuthStateChanged(auth, (usuario) => {
+onAuthStateChanged(auth, async (usuario) => {
 
     const formulario = document.getElementById("formAuth");
     const areaUsuario = document.getElementById("areaUsuario");
     const usuarioLogado = document.getElementById("usuarioLogado");
+    const perfilBox = document.getElementById("perfilBox");
 
     if (usuario) {
 
         formulario.style.display = "none";
         areaUsuario.style.display = "block";
+        perfilBox.style.display = "block";
 
         usuarioLogado.textContent =
-            "Conectado como: " +
-            (usuario.email || "Conta Google");
+            "Conectado como: " + (usuario.email || usuario.displayName || "Conta Google");
+
+        await carregarPerfil(usuario);
 
     } else {
 
         formulario.style.display = "block";
         areaUsuario.style.display = "none";
+        perfilBox.style.display = "none";
+
+        document.getElementById("formPerfil").reset();
+        mostrarMensagemPerfil("");
     }
 });
 
@@ -690,8 +791,7 @@ async function carregarVagas() {
 
     } catch (erro) {
 
-        lista.textContent =
-            "Não foi possível carregar as oportunidades.";
+        lista.textContent = "Não foi possível carregar as oportunidades.";
     }
 }
 
@@ -794,9 +894,7 @@ document.getElementById("formCurriculo")
 
         setTimeout(() => URL.revokeObjectURL(url), 60000);
 
-        mensagem.textContent =
-            "Currículo gerado! Confira seus downloads.";
-
+        mensagem.textContent = "Currículo gerado! Confira seus downloads.";
         mensagem.className = "sucesso";
 
         this.reset();
@@ -813,7 +911,6 @@ document.getElementById("formCurriculo")
         botao.disabled = false;
         botao.textContent = "📄 Gerar meu currículo em PDF";
     }
-
 });
 
 carregarVagas();
