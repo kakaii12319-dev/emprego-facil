@@ -163,7 +163,7 @@ h2 {
 
 .formulario button { width: 100%; }
 
-#mensagem {
+#mensagem, #mensagemAuth {
     margin-top: 14px;
     font-size: 14px;
     line-height: 1.5;
@@ -171,6 +171,52 @@ h2 {
 
 .sucesso { color: #15803d; }
 .erro { color: #dc2626; }
+
+.auth-box {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px #0000000b;
+}
+
+.auth-box p {
+    color: #64748b;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.auth-box input {
+    margin-bottom: 12px;
+}
+
+.auth-botoes {
+    display: grid;
+    gap: 10px;
+}
+
+.google-btn {
+    background: white;
+    color: #172b45;
+    border: 1px solid #d7dfeb;
+}
+
+.secundario {
+    background: #e8eef8;
+    color: #102d50;
+}
+
+#areaUsuario {
+    display: none;
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#areaUsuario p {
+    margin-bottom: 10px;
+    color: #102d50;
+}
 
 footer {
     background: #102d50;
@@ -209,6 +255,74 @@ footer {
 </section>
 
 <main class="container">
+
+    <!-- LOGIN E CADASTRO -->
+    <section class="auth-box">
+
+        <h2>Entre ou crie sua conta</h2>
+
+        <p>
+            Tenha sua conta no Emprego Fácil para acessar
+            nossos recursos.
+        </p>
+
+        <div id="formAuth">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Seu e-mail"
+                autocomplete="email"
+            >
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Sua senha (mínimo 6 caracteres)"
+                autocomplete="current-password"
+            >
+
+            <div class="auth-botoes">
+
+                <button id="botaoEntrar" type="button">
+                    Entrar
+                </button>
+
+                <button id="botaoCadastrar"
+                        class="secundario"
+                        type="button">
+                    Criar minha conta
+                </button>
+
+                <button id="botaoGoogle"
+                        class="google-btn"
+                        type="button">
+                    🌐 Entrar com Google
+                </button>
+
+                <button id="botaoRecuperar"
+                        class="secundario"
+                        type="button">
+                    Esqueci minha senha
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="areaUsuario">
+
+            <p id="usuarioLogado"></p>
+
+            <button id="botaoSair" type="button">
+                Sair da conta
+            </button>
+
+        </div>
+
+        <div id="mensagemAuth" role="status"></div>
+
+    </section>
 
     <h2>O que você precisa?</h2>
 
@@ -297,8 +411,279 @@ footer {
     <p>Conectando pessoas a oportunidades.</p>
 </footer>
 
-<script>
+<script type="module">
 
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithRedirect,
+    getRedirectResult,
+    onAuthStateChanged,
+    signOut,
+    sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+// CONFIGURAÇÃO DO FIREBASE
+const firebaseConfig = {
+    apiKey: "AIzaSyA7wsveRzzrmZoDrDBFaQPrdcb3hMogMRQ",
+    authDomain: "emprego-facil-a1126.firebaseapp.com",
+    projectId: "emprego-facil-a1126",
+    storageBucket: "emprego-facil-a1126.firebasestorage.app",
+    messagingSenderId: "891654732185",
+    appId: "1:891654732185:web:7c2dc55c8a2526cd0ffb08",
+    measurementId: "G-6X5JW138P2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+const emailInput = document.getElementById("email");
+const senhaInput = document.getElementById("senha");
+const mensagemAuth = document.getElementById("mensagemAuth");
+
+function mostrarMensagemAuth(texto, tipo = "") {
+    mensagemAuth.textContent = texto;
+    mensagemAuth.className = tipo;
+}
+
+function traduzirErro(erro) {
+
+    const erros = {
+        "auth/email-already-in-use":
+            "Este e-mail já está cadastrado.",
+
+        "auth/invalid-email":
+            "Digite um e-mail válido.",
+
+        "auth/weak-password":
+            "A senha precisa ter pelo menos 6 caracteres.",
+
+        "auth/invalid-credential":
+            "E-mail ou senha incorretos.",
+
+        "auth/user-not-found":
+            "Não encontramos uma conta com esse e-mail.",
+
+        "auth/wrong-password":
+            "Senha incorreta.",
+
+        "auth/popup-blocked":
+            "O navegador bloqueou a janela de login.",
+
+        "auth/unauthorized-domain":
+            "Este domínio não está autorizado no Firebase.",
+
+        "auth/network-request-failed":
+            "Falha na conexão. Verifique sua internet.",
+
+        "auth/too-many-requests":
+            "Muitas tentativas. Aguarde um pouco e tente novamente."
+    };
+
+    return erros[erro.code] ||
+        erro.message ||
+        "Ocorreu um erro. Tente novamente.";
+}
+
+// CADASTRO COM E-MAIL E SENHA
+document.getElementById("botaoCadastrar")
+.addEventListener("click", async () => {
+
+    const email = emailInput.value.trim();
+    const senha = senhaInput.value;
+
+    if (!email || !senha) {
+        mostrarMensagemAuth(
+            "Informe seu e-mail e sua senha.",
+            "erro"
+        );
+        return;
+    }
+
+    try {
+
+        mostrarMensagemAuth("Criando sua conta...");
+
+        await createUserWithEmailAndPassword(
+            auth,
+            email,
+            senha
+        );
+
+        mostrarMensagemAuth(
+            "Conta criada com sucesso!",
+            "sucesso"
+        );
+
+    } catch (erro) {
+
+        mostrarMensagemAuth(
+            traduzirErro(erro),
+            "erro"
+        );
+    }
+});
+
+// LOGIN COM E-MAIL E SENHA
+document.getElementById("botaoEntrar")
+.addEventListener("click", async () => {
+
+    const email = emailInput.value.trim();
+    const senha = senhaInput.value;
+
+    if (!email || !senha) {
+        mostrarMensagemAuth(
+            "Informe seu e-mail e sua senha.",
+            "erro"
+        );
+        return;
+    }
+
+    try {
+
+        mostrarMensagemAuth("Entrando...");
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            senha
+        );
+
+        mostrarMensagemAuth(
+            "Login realizado com sucesso!",
+            "sucesso"
+        );
+
+    } catch (erro) {
+
+        mostrarMensagemAuth(
+            traduzirErro(erro),
+            "erro"
+        );
+    }
+});
+
+// LOGIN COM GOOGLE
+document.getElementById("botaoGoogle")
+.addEventListener("click", async () => {
+
+    try {
+
+        mostrarMensagemAuth(
+            "Abrindo o acesso com Google..."
+        );
+
+        await signInWithRedirect(
+            auth,
+            googleProvider
+        );
+
+    } catch (erro) {
+
+        mostrarMensagemAuth(
+            traduzirErro(erro),
+            "erro"
+        );
+    }
+});
+
+// RESULTADO DO LOGIN GOOGLE APÓS REDIRECIONAMENTO
+try {
+
+    await getRedirectResult(auth);
+
+} catch (erro) {
+
+    mostrarMensagemAuth(
+        traduzirErro(erro),
+        "erro"
+    );
+}
+
+// RECUPERAR SENHA
+document.getElementById("botaoRecuperar")
+.addEventListener("click", async () => {
+
+    const email = emailInput.value.trim();
+
+    if (!email) {
+        mostrarMensagemAuth(
+            "Digite seu e-mail primeiro.",
+            "erro"
+        );
+        return;
+    }
+
+    try {
+
+        await sendPasswordResetEmail(auth, email);
+
+        mostrarMensagemAuth(
+            "Enviamos um link de recuperação para seu e-mail.",
+            "sucesso"
+        );
+
+    } catch (erro) {
+
+        mostrarMensagemAuth(
+            traduzirErro(erro),
+            "erro"
+        );
+    }
+});
+
+// SAIR DA CONTA
+document.getElementById("botaoSair")
+.addEventListener("click", async () => {
+
+    try {
+
+        await signOut(auth);
+
+        mostrarMensagemAuth(
+            "Você saiu da sua conta.",
+            "sucesso"
+        );
+
+    } catch (erro) {
+
+        mostrarMensagemAuth(
+            traduzirErro(erro),
+            "erro"
+        );
+    }
+});
+
+// ACOMPANHAR USUÁRIO CONECTADO
+onAuthStateChanged(auth, (usuario) => {
+
+    const formulario = document.getElementById("formAuth");
+    const areaUsuario = document.getElementById("areaUsuario");
+    const usuarioLogado = document.getElementById("usuarioLogado");
+
+    if (usuario) {
+
+        formulario.style.display = "none";
+        areaUsuario.style.display = "block";
+
+        usuarioLogado.textContent =
+            "Conectado como: " +
+            (usuario.email || "Conta Google");
+
+    } else {
+
+        formulario.style.display = "block";
+        areaUsuario.style.display = "none";
+    }
+});
+
+// VAGAS
 let todasVagas = [];
 
 async function carregarVagas() {
@@ -306,6 +691,7 @@ async function carregarVagas() {
     const lista = document.getElementById("listaVagas");
 
     try {
+
         const resposta = await fetch("/vagas");
 
         if (!resposta.ok) throw new Error();
@@ -315,6 +701,7 @@ async function carregarVagas() {
         mostrarVagas(todasVagas);
 
     } catch (erro) {
+
         lista.textContent =
             "Não foi possível carregar as oportunidades.";
     }
@@ -350,7 +737,7 @@ function mostrarVagas(vagas) {
     });
 }
 
-function buscarVagas() {
+window.buscarVagas = function() {
 
     const termo = document.getElementById("pesquisa")
         .value.toLowerCase().trim();
@@ -361,8 +748,9 @@ function buscarVagas() {
     );
 
     mostrarVagas(filtradas);
-}
+};
 
+// GERADOR DE CURRÍCULO PDF
 document.getElementById("formCurriculo")
 .addEventListener("submit", async function(event) {
 
@@ -392,7 +780,9 @@ document.getElementById("formCurriculo")
         });
 
         if (!resposta.ok) {
+
             const erro = await resposta.json().catch(() => ({}));
+
             throw new Error(
                 erro.detail || "Não foi possível gerar o currículo."
             );
@@ -418,6 +808,7 @@ document.getElementById("formCurriculo")
 
         mensagem.textContent =
             "Currículo gerado! Confira seus downloads.";
+
         mensagem.className = "sucesso";
 
         this.reset();
