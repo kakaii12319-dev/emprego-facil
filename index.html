@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102D50">
-
+<meta name="theme-color" content="#102d50">
 <title>Emprego Fácil</title>
 
 <style>
@@ -39,12 +39,10 @@ header {
     font-weight: bold;
 }
 
-.logo span {
-    color: #60a5fa;
-}
+.logo span { color: #60a5fa; }
 
 .hero {
-    background: linear-gradient(135deg, #102d50, #2563eb);
+    background: linear-gradient(135deg,#102d50,#2563eb);
     color: white;
     padding: 45px 20px;
     text-align: center;
@@ -79,12 +77,17 @@ input, select {
 button {
     border: none;
     border-radius: 9px;
-    padding: 13px 18px;
+    padding: 14px 18px;
     background: #2563eb;
     color: white;
     font-weight: bold;
     font-size: 15px;
     cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
 }
 
 .busca button {
@@ -105,7 +108,7 @@ h2 {
 
 .recursos {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 14px;
     margin-bottom: 35px;
 }
@@ -117,15 +120,12 @@ h2 {
     box-shadow: 0 3px 12px #0000000b;
 }
 
-.card .icone {
+.icone {
     font-size: 30px;
     margin-bottom: 12px;
 }
 
-.card h3 {
-    margin-bottom: 8px;
-    font-size: 17px;
-}
+.card h3 { margin-bottom: 8px; }
 
 .card p {
     color: #64748b;
@@ -141,9 +141,7 @@ h2 {
     border: 1px solid #e4eaf2;
 }
 
-.vaga h3 {
-    margin-bottom: 9px;
-}
+.vaga h3 { margin-bottom: 9px; }
 
 .vaga p {
     color: #64748b;
@@ -163,15 +161,16 @@ h2 {
     margin-bottom: 12px;
 }
 
-.formulario button {
-    width: 100%;
-}
+.formulario button { width: 100%; }
 
 #mensagem {
     margin-top: 14px;
     font-size: 14px;
-    color: #15803d;
+    line-height: 1.5;
 }
+
+.sucesso { color: #15803d; }
+.erro { color: #dc2626; }
 
 footer {
     background: #102d50;
@@ -181,18 +180,10 @@ footer {
     font-size: 13px;
 }
 
-@media(max-width: 650px) {
-    .recursos {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: 25px;
-    }
-
-    .busca {
-        flex-direction: column;
-    }
+@media(max-width:650px) {
+    .recursos { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 25px; }
+    .busca { flex-direction: column; }
 }
 </style>
 </head>
@@ -211,7 +202,8 @@ footer {
     <p>Encontre oportunidades e prepare seu currículo gratuitamente.</p>
 
     <div class="busca">
-        <input id="pesquisa" placeholder="Qual profissão você procura?">
+        <input id="pesquisa"
+               placeholder="Qual profissão você procura?">
         <button onclick="buscarVagas()">Buscar vagas</button>
     </div>
 </section>
@@ -225,7 +217,7 @@ footer {
         <div class="card">
             <div class="icone">📄</div>
             <h3>Criar currículo</h3>
-            <p>Prepare seu currículo profissional de maneira simples.</p>
+            <p>Prepare seu currículo profissional gratuitamente.</p>
         </div>
 
         <div class="card">
@@ -250,21 +242,29 @@ footer {
 
     <section class="formulario" id="curriculo">
 
-        <h2>Monte seu currículo</h2>
+        <h2>Crie seu currículo em PDF</h2>
 
         <p style="color:#64748b;margin-bottom:18px">
-            Preencha seus dados para começar.
+            Preencha seus dados e baixe seu currículo.
         </p>
 
         <form id="formCurriculo">
 
-            <input name="nome" placeholder="Nome completo" required>
+            <input name="nome"
+                   placeholder="Nome completo"
+                   maxlength="100" required>
 
-            <input name="telefone" placeholder="Telefone" required>
+            <input name="telefone"
+                   placeholder="Telefone"
+                   maxlength="30" required>
 
-            <input name="cidade" placeholder="Cidade" required>
+            <input name="cidade"
+                   placeholder="Cidade"
+                   maxlength="100" required>
 
-            <input name="profissao" placeholder="Profissão desejada" required>
+            <input name="profissao"
+                   placeholder="Profissão desejada"
+                   maxlength="100" required>
 
             <select name="escolaridade" required>
                 <option value="">Escolaridade</option>
@@ -277,12 +277,14 @@ footer {
             </select>
 
             <input name="experiencia"
-                   placeholder="Experiência profissional ou sem experiência"
-                   required>
+                   placeholder="Experiência ou sem experiência"
+                   maxlength="500" required>
 
-            <button type="submit">Enviar meus dados</button>
+            <button type="submit" id="botaoPDF">
+                📄 Gerar meu currículo em PDF
+            </button>
 
-            <div id="mensagem"></div>
+            <div id="mensagem" role="status"></div>
 
         </form>
 
@@ -296,9 +298,11 @@ footer {
 </footer>
 
 <script>
+
 let todasVagas = [];
 
 async function carregarVagas() {
+
     const lista = document.getElementById("listaVagas");
 
     try {
@@ -311,28 +315,43 @@ async function carregarVagas() {
         mostrarVagas(todasVagas);
 
     } catch (erro) {
-        lista.innerHTML = "<p>Não foi possível carregar as vagas.</p>";
+        lista.textContent =
+            "Não foi possível carregar as oportunidades.";
     }
 }
 
 function mostrarVagas(vagas) {
+
     const lista = document.getElementById("listaVagas");
 
     if (!vagas.length) {
-        lista.innerHTML = "<p>Nenhuma oportunidade encontrada.</p>";
+        lista.textContent = "Nenhuma oportunidade encontrada.";
         return;
     }
 
-    lista.innerHTML = vagas.map(vaga => `
-        <div class="vaga">
-            <h3>${vaga.cargo}</h3>
-            <p>📍 ${vaga.cidade}</p>
-            <p>💼 ${vaga.tipo}</p>
-        </div>
-    `).join("");
+    lista.replaceChildren();
+
+    vagas.forEach(vaga => {
+
+        const card = document.createElement("div");
+        card.className = "vaga";
+
+        const cargo = document.createElement("h3");
+        cargo.textContent = vaga.cargo;
+
+        const cidade = document.createElement("p");
+        cidade.textContent = "📍 " + vaga.cidade;
+
+        const tipo = document.createElement("p");
+        tipo.textContent = "💼 " + vaga.tipo;
+
+        card.append(cargo, cidade, tipo);
+        lista.appendChild(card);
+    });
 }
 
 function buscarVagas() {
+
     const termo = document.getElementById("pesquisa")
         .value.toLowerCase().trim();
 
@@ -350,17 +369,21 @@ document.getElementById("formCurriculo")
     event.preventDefault();
 
     const mensagem = document.getElementById("mensagem");
-    const botao = this.querySelector("button");
+    const botao = document.getElementById("botaoPDF");
 
     const dados = Object.fromEntries(
         new FormData(this).entries()
     );
 
+    mensagem.textContent = "";
+    mensagem.className = "";
+
     botao.disabled = true;
-    botao.textContent = "Enviando...";
+    botao.textContent = "Gerando seu currículo...";
 
     try {
-        const resposta = await fetch("/curriculo", {
+
+        const resposta = await fetch("/curriculo/pdf", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -368,23 +391,54 @@ document.getElementById("formCurriculo")
             body: JSON.stringify(dados)
         });
 
-        const resultado = await resposta.json();
+        if (!resposta.ok) {
+            const erro = await resposta.json().catch(() => ({}));
+            throw new Error(
+                erro.detail || "Não foi possível gerar o currículo."
+            );
+        }
 
-        if (!resposta.ok) throw new Error();
+        const arquivo = await resposta.blob();
 
-        mensagem.textContent = resultado.mensagem;
+        if (arquivo.type !== "application/pdf") {
+            throw new Error("O servidor não retornou um PDF válido.");
+        }
+
+        const url = URL.createObjectURL(arquivo);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "curriculo-emprego-facil.pdf";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+        mensagem.textContent =
+            "Currículo gerado! Confira seus downloads.";
+        mensagem.className = "sucesso";
+
         this.reset();
 
     } catch (erro) {
+
         mensagem.textContent =
-            "Não foi possível enviar. Tente novamente.";
+            erro.message || "Erro ao gerar currículo. Tente novamente.";
+
+        mensagem.className = "erro";
+
+    } finally {
+
+        botao.disabled = false;
+        botao.textContent = "📄 Gerar meu currículo em PDF";
     }
 
-    botao.disabled = false;
-    botao.textContent = "Enviar meus dados";
 });
 
 carregarVagas();
+
 </script>
 
 </body>
