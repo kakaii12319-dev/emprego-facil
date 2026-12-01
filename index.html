@@ -6,1478 +6,706 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102d50">
 <title>Emprego Fácil</title>
-
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f3f6fb;
-    color: #172b45;
-}
-
-header {
-    background: #102d50;
-    color: white;
-    padding: 22px 18px;
-}
-
-.topo {
-    max-width: 1000px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: #60a5fa;
-}
-
-.hero {
-    background: linear-gradient(135deg,#102d50,#2563eb);
-    color: white;
-    padding: 45px 20px;
-    text-align: center;
-}
-
-.hero h1 {
-    font-size: 29px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #dbeafe;
-    margin-bottom: 24px;
-}
-
-.busca {
-    max-width: 550px;
-    margin: auto;
-    display: flex;
-    gap: 8px;
-}
-
-input, select {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #d7dfeb;
-    border-radius: 9px;
-    font-size: 15px;
-    outline-color: #2563eb;
-    background: white;
-}
-
-button {
-    border: none;
-    border-radius: 9px;
-    padding: 14px 18px;
-    background: #2563eb;
-    color: white;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: wait;
-}
-
-.busca button {
-    background: #f59e0b;
-    color: #172b45;
-}
-
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 28px 18px;
-}
-
-h2 {
-    margin-bottom: 18px;
-    font-size: 22px;
-}
-
-.recursos {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 14px;
-    margin-bottom: 35px;
-}
-
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 13px;
-    box-shadow: 0 3px 12px #0000000b;
-}
-
-.card h3 {
-    margin-bottom: 8px;
-}
-
-.card p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.icone {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.vaga {
-    background: white;
-    padding: 19px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #e4eaf2;
-}
-
-.vaga h3 {
-    margin-bottom: 9px;
-}
-
-.vaga p {
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.vaga button {
-    width: 100%;
-    margin-top: 5px;
-}
-
-.formulario, .auth-box, .perfil-box {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    margin-top: 25px;
-    margin-bottom: 30px;
-    box-shadow: 0 3px 12px #0000000b;
-}
-
-.formulario input,
-.formulario select,
-.perfil-box input,
-.perfil-box select {
-    margin-bottom: 12px;
-}
-
-.formulario button,
-.perfil-box button {
-    width: 100%;
-}
-
-#mensagem,
-#mensagemAuth,
-#mensagemPerfil {
-    margin-top: 14px;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.sucesso {
-    color: #15803d;
-}
-
-.erro {
-    color: #dc2626;
-}
-
-.auth-box p,
-.perfil-box p {
-    color: #64748b;
-    margin-bottom: 15px;
-    line-height: 1.5;
-}
-
-.auth-box input {
-    margin-bottom: 12px;
-}
-
-.auth-botoes {
-    display: grid;
-    gap: 10px;
-}
-
-.google-btn {
-    background: white;
-    color: #172b45;
-    border: 1px solid #d7dfeb;
-}
-
-.secundario {
-    background: #e8eef8;
-    color: #102d50;
-}
-
-#areaUsuario {
-    display: none;
-    background: #eff6ff;
-    padding: 15px;
-    border-radius: 10px;
-}
-
-#areaUsuario p {
-    margin-bottom: 10px;
-    color: #102d50;
-}
-
-#perfilBox,
-#painelCandidato {
-    display: none;
-}
-
-#painelCandidato .card {
-    margin-top: 15px;
-}
-
-#painelCandidato button {
-    width: 100%;
-}
-
-#painelBoasVindas {
-    margin-bottom: 18px;
-    color: #2563eb;
-    font-weight: bold;
-}
-
-.painel-grade {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 14px;
-}
-
-.painel-grade .card {
-    margin-top: 0 !important;
-}
-
-.painel-numero {
-    font-size: 25px;
-    font-weight: bold;
-    color: #2563eb;
-    margin-bottom: 8px;
-}
-
-.candidatura-item {
-    background: #f3f6fb;
-    border: 1px solid #e4eaf2;
-    border-radius: 9px;
-    padding: 13px;
-    margin-top: 10px;
-}
-
-.candidatura-item strong {
-    display: block;
-    margin-bottom: 6px;
-}
-
-.candidatura-item p {
-    margin-bottom: 5px;
-}
-
-.status-candidatura {
-    color: #2563eb !important;
-    font-weight: bold;
-}
-
-footer {
-    background: #102d50;
-    color: #dbeafe;
-    padding: 25px;
-    text-align: center;
-    font-size: 13px;
-}
-
-@media(max-width:650px) {
-    .recursos {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: 25px;
-    }
-
-    .busca {
-        flex-direction: column;
-    }
-
-    .painel-grade {
-        grid-template-columns: 1fr;
-    }
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f3f6fb;color:#172b45}
+header{background:#102d50;color:white;padding:22px}
+.topo{max-width:1000px;margin:auto;font-size:23px;font-weight:bold}
+.topo span{color:#60a5fa}
+.hero{background:linear-gradient(135deg,#102d50,#2563eb);color:white;padding:45px 20px;text-align:center}
+.hero h1{font-size:29px;margin-bottom:12px}
+.hero p{margin-bottom:22px;color:#dbeafe}
+.busca{max-width:550px;margin:auto;display:flex;gap:8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d7dfeb;border-radius:9px;font-size:15px;margin-bottom:12px}
+textarea{min-height:110px}
+button{border:0;border-radius:9px;padding:13px 17px;background:#2563eb;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+.busca button{background:#f59e0b;color:#172b45}
+.container{max-width:1000px;margin:auto;padding:28px 18px}
+h2{font-size:22px;margin-bottom:17px}
+.card,.auth-box,.painel,.formulario{background:white;padding:20px;border-radius:13px;margin-bottom:22px;box-shadow:0 3px 12px #0000000b}
+.recursos,.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+.recursos .card p,.card p{color:#64748b;font-size:14px;line-height:1.5}
+.icone{font-size:30px;margin-bottom:10px}
+.card h3{margin-bottom:9px}
+.auth-box p,.formulario p{color:#64748b;line-height:1.5;margin-bottom:14px}
+.seletor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.seletor button{background:#e8eef8;color:#102d50}
+.seletor .ativo{background:#dbeafe;border:2px solid #2563eb}
+.auth-botoes{display:grid;gap:9px}
+.google{background:white;color:#172b45;border:1px solid #d7dfeb}
+.secundario{background:#e8eef8;color:#102d50}
+#areaUsuario,#painelCandidato,#perfilBox,#painelEmpresa,#perfilEmpresaBox,#publicarVagaBox{display:none}
+#areaUsuario{background:#eff6ff;padding:15px;border-radius:10px}
+#areaUsuario p{margin-bottom:10px}
+.painel{margin-top:20px}
+.grade{grid-template-columns:repeat(2,1fr)}
+.painel-numero{font-size:25px;margin-bottom:8px}
+.vaga{background:white;padding:18px;border-radius:12px;margin-bottom:12px;border:1px solid #e4eaf2}
+.vaga h3{margin-bottom:8px}
+.vaga p{color:#64748b;font-size:14px;margin-bottom:9px}
+.vaga button{width:100%;margin-top:5px}
+.candidatura,.vaga-empresa{background:#f3f6fb;border:1px solid #e4eaf2;border-radius:9px;padding:13px;margin-top:10px}
+.candidatura p,.vaga-empresa p{margin:6px 0}
+.status{color:#2563eb;font-weight:bold}
+.excluir{background:#dc2626;margin-top:8px}
+#mensagem,#mensagemAuth,#mensagemPerfil,#mensagemEmpresa,#mensagemVaga{margin-top:12px;font-size:14px;line-height:1.5}
+.sucesso{color:#15803d}.erro{color:#dc2626}
+footer{background:#102d50;color:#dbeafe;padding:25px;text-align:center;font-size:13px}
+@media(max-width:650px){.recursos,.grade{grid-template-columns:1fr}.busca{flex-direction:column}.hero h1{font-size:25px}}
 </style>
 </head>
-
 <body>
 
-<header>
-    <div class="topo">
-        <div class="logo">💼 Emprego <span>Fácil</span></div>
-        <div>Brasil</div>
-    </div>
-</header>
+<header><div class="topo">💼 Emprego <span>Fácil</span></div></header>
 
 <section class="hero">
-    <h1>Seu próximo emprego começa aqui!</h1>
-    <p>Encontre oportunidades e prepare seu currículo gratuitamente.</p>
-
-    <div class="busca">
-        <input id="pesquisa" placeholder="Qual profissão você procura?">
-        <button onclick="buscarVagas()">Buscar vagas</button>
-    </div>
+<h1>Seu próximo emprego começa aqui!</h1>
+<p>Encontre oportunidades e prepare seu currículo gratuitamente.</p>
+<div class="busca">
+<input id="pesquisa" placeholder="Qual profissão você procura?">
+<button onclick="buscarVagas()">Buscar vagas</button>
+</div>
 </section>
 
 <main class="container">
 
-    <!-- LOGIN -->
-    <section class="auth-box">
-
-        <h2>Entre ou crie sua conta</h2>
-
-        <p>
-            Tenha sua conta no Emprego Fácil para acessar
-            nossos recursos.
-        </p>
-
-        <div id="formAuth">
-
-            <input type="email" id="email"
-                   placeholder="Seu e-mail"
-                   autocomplete="email">
-
-            <input type="password" id="senha"
-                   placeholder="Sua senha (mínimo 6 caracteres)"
-                   autocomplete="current-password">
-
-            <div class="auth-botoes">
-
-                <button id="botaoEntrar" type="button">
-                    Entrar
-                </button>
-
-                <button id="botaoCadastrar"
-                        class="secundario" type="button">
-                    Criar minha conta
-                </button>
-
-                <button id="botaoGoogle"
-                        class="google-btn" type="button">
-                    🌐 Entrar com Google
-                </button>
-
-                <button id="botaoRecuperar"
-                        class="secundario" type="button">
-                    Esqueci minha senha
-                </button>
-
-            </div>
-        </div>
-
-        <div id="areaUsuario">
-
-            <p id="usuarioLogado"></p>
-
-            <button id="botaoSair" type="button">
-                Sair da conta
-            </button>
-
-        </div>
-
-        <div id="mensagemAuth" role="status"></div>
-
-    </section>
-
-    <!-- PAINEL DO CANDIDATO -->
-    <section class="perfil-box" id="painelCandidato">
-
-        <h2>📊 Painel do Candidato</h2>
-
-        <p id="painelBoasVindas"></p>
-
-        <div class="painel-grade">
-
-            <div class="card">
-                <div class="painel-numero">👤</div>
-                <h3>Meu perfil</h3>
-                <p id="resumoPerfil">
-                    Carregando seus dados...
-                </p>
-                <br>
-                <button type="button" onclick="editarMeuPerfil()">
-                    ✏️ Editar meu perfil
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="painel-numero">🔎</div>
-                <h3>Oportunidades</h3>
-                <p>
-                    Consulte as oportunidades disponíveis
-                    no Emprego Fácil.
-                </p>
-                <br>
-                <button type="button" onclick="irParaVagas()">
-                    Ver oportunidades
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="painel-numero">📄</div>
-                <h3>Meu currículo</h3>
-                <p>
-                    Prepare seu currículo profissional em PDF.
-                </p>
-                <br>
-                <button type="button" onclick="irParaCurriculo()">
-                    Criar currículo
-                </button>
-            </div>
-
-            <div class="card">
-                <div class="painel-numero">📨</div>
-                <h3>Minhas candidaturas</h3>
-
-                <p id="resumoCandidaturas">
-                    Carregando candidaturas...
-                </p>
-
-                <div id="listaCandidaturas"></div>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- PERFIL -->
-    <section class="perfil-box" id="perfilBox">
-
-        <h2>👤 Meu perfil profissional</h2>
-
-        <p>
-            Preencha seus dados para criar seu perfil
-            no Emprego Fácil.
-        </p>
-
-        <form id="formPerfil">
-
-            <input name="nome" id="perfilNome"
-                   placeholder="Nome completo"
-                   maxlength="100" required>
-
-            <input name="telefone" id="perfilTelefone"
-                   placeholder="Telefone"
-                   maxlength="30" required>
-
-            <input name="cidade" id="perfilCidade"
-                   placeholder="Cidade e estado"
-                   maxlength="100" required>
-
-            <input name="profissao" id="perfilProfissao"
-                   placeholder="Profissão desejada"
-                   maxlength="100" required>
-
-            <select name="escolaridade"
-                    id="perfilEscolaridade" required>
-
-                <option value="">Escolaridade</option>
-                <option>Ensino fundamental incompleto</option>
-                <option>Ensino fundamental completo</option>
-                <option>Ensino médio incompleto</option>
-                <option>Ensino médio completo</option>
-                <option>Ensino superior incompleto</option>
-                <option>Ensino superior completo</option>
-
-            </select>
-
-            <input name="experiencia"
-                   id="perfilExperiencia"
-                   placeholder="Experiência ou sem experiência"
-                   maxlength="500" required>
-
-            <button type="submit" id="botaoSalvarPerfil">
-                💾 Salvar meu perfil
-            </button>
-
-            <div id="mensagemPerfil" role="status"></div>
-
-        </form>
-
-    </section>
-
-    <!-- RECURSOS -->
-    <h2>O que você precisa?</h2>
-
-    <section class="recursos">
-
-        <div class="card">
-            <div class="icone">📄</div>
-            <h3>Criar currículo</h3>
-            <p>Prepare seu currículo profissional gratuitamente.</p>
-        </div>
-
-        <div class="card">
-            <div class="icone">🔎</div>
-            <h3>Encontrar emprego</h3>
-            <p>Pesquise oportunidades por profissão e cidade.</p>
-        </div>
-
-        <div class="card">
-            <div class="icone">🎓</div>
-            <h3>Primeiro emprego</h3>
-            <p>Comece sua carreira com orientações profissionais.</p>
-        </div>
-
-    </section>
-
-    <!-- VAGAS -->
-    <h2 id="tituloVagas">Oportunidades de emprego</h2>
-
-    <div id="listaVagas">
-        <p>Carregando oportunidades...</p>
-    </div>
-
-    <!-- CURRÍCULO -->
-    <section class="formulario" id="curriculo">
-
-        <h2>Crie seu currículo em PDF</h2>
-
-        <p style="color:#64748b;margin-bottom:18px">
-            Preencha seus dados e baixe seu currículo.
-        </p>
-
-        <form id="formCurriculo">
-
-            <input name="nome"
-                   placeholder="Nome completo"
-                   maxlength="100" required>
-
-            <input name="telefone"
-                   placeholder="Telefone"
-                   maxlength="30" required>
-
-            <input name="cidade"
-                   placeholder="Cidade"
-                   maxlength="100" required>
-
-            <input name="profissao"
-                   placeholder="Profissão desejada"
-                   maxlength="100" required>
-
-            <select name="escolaridade" required>
-                <option value="">Escolaridade</option>
-                <option>Ensino fundamental incompleto</option>
-                <option>Ensino fundamental completo</option>
-                <option>Ensino médio incompleto</option>
-                <option>Ensino médio completo</option>
-                <option>Ensino superior incompleto</option>
-                <option>Ensino superior completo</option>
-            </select>
-
-            <input name="experiencia"
-                   placeholder="Experiência ou sem experiência"
-                   maxlength="500" required>
-
-            <button type="submit" id="botaoPDF">
-                📄 Gerar meu currículo em PDF
-            </button>
-
-            <div id="mensagem" role="status"></div>
-
-        </form>
-
-    </section>
-
+<section class="auth-box">
+<h2>Entre ou crie sua conta</h2>
+<p>Escolha como deseja utilizar o Emprego Fácil.</p>
+<div class="seletor">
+<button id="tipoCandidato" class="ativo" type="button">👤 Sou candidato</button>
+<button id="tipoEmpresa" type="button">🏢 Sou empresa</button>
+</div>
+<p id="avisoTipo">Área do candidato: encontre vagas e acompanhe suas candidaturas.</p>
+<div id="formAuth">
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="senha" type="password" placeholder="Sua senha (mínimo 6 caracteres)">
+<div class="auth-botoes">
+<button id="entrar">Entrar</button>
+<button id="cadastrar" class="secundario">Criar minha conta</button>
+<button id="google" class="google">🌐 Entrar com Google</button>
+<button id="recuperar" class="secundario">Esqueci minha senha</button>
+</div>
+</div>
+<div id="areaUsuario">
+<p id="usuarioLogado"></p>
+<button id="sair">Sair da conta</button>
+</div>
+<div id="mensagemAuth"></div>
+</section>
+
+<section class="painel" id="painelCandidato">
+<h2>📊 Painel do Candidato</h2>
+<p id="boasVindas"></p>
+<div class="grade">
+<div class="card">
+<div class="painel-numero">👤</div>
+<h3>Meu perfil</h3>
+<p id="resumoPerfil">Carregando...</p><br>
+<button onclick="editarPerfil()">Editar meu perfil</button>
+</div>
+<div class="card">
+<div class="painel-numero">🔎</div>
+<h3>Oportunidades</h3>
+<p>Consulte as vagas disponíveis.</p><br>
+<button onclick="irVagas()">Ver oportunidades</button>
+</div>
+<div class="card">
+<div class="painel-numero">📄</div>
+<h3>Meu currículo</h3>
+<p>Prepare seu currículo em PDF.</p><br>
+<button onclick="irCurriculo()">Criar currículo</button>
+</div>
+<div class="card">
+<div class="painel-numero">📨</div>
+<h3>Minhas candidaturas</h3>
+<p id="resumoCandidaturas"></p>
+<div id="listaCandidaturas"></div>
+</div>
+</div>
+</section>
+
+<section class="painel" id="perfilBox">
+<h2>👤 Meu perfil profissional</h2>
+<form id="formPerfil">
+<input id="perfilNome" placeholder="Nome completo" required>
+<input id="perfilTelefone" placeholder="Telefone" required>
+<input id="perfilCidade" placeholder="Cidade e estado" required>
+<input id="perfilProfissao" placeholder="Profissão desejada" required>
+<select id="perfilEscolaridade" required>
+<option value="">Escolaridade</option>
+<option>Ensino fundamental incompleto</option>
+<option>Ensino fundamental completo</option>
+<option>Ensino médio incompleto</option>
+<option>Ensino médio completo</option>
+<option>Ensino superior incompleto</option>
+<option>Ensino superior completo</option>
+</select>
+<input id="perfilExperiencia" placeholder="Experiência ou sem experiência" required>
+<button id="salvarPerfil">💾 Salvar meu perfil</button>
+<div id="mensagemPerfil"></div>
+</form>
+</section>
+
+<section class="painel" id="painelEmpresa">
+<h2>🏢 Painel da Empresa</h2>
+<p id="boasVindasEmpresa"></p>
+<div class="grade">
+<div class="card">
+<div class="painel-numero">🏢</div>
+<h3>Perfil da empresa</h3>
+<p id="resumoEmpresa"></p><br>
+<button onclick="editarEmpresa()">Editar perfil</button>
+</div>
+<div class="card">
+<div class="painel-numero">📢</div>
+<h3>Publicar oportunidade</h3>
+<p>Cadastre uma vaga para os candidatos.</p><br>
+<button onclick="mostrarPublicacao()">Publicar vaga</button>
+</div>
+</div>
+<div class="card">
+<h3>📋 Minhas vagas publicadas</h3>
+<div id="minhasVagas">Carregando...</div>
+</div>
+</section>
+
+<section class="painel" id="perfilEmpresaBox">
+<h2>🏢 Perfil da empresa</h2>
+<form id="formEmpresa">
+<input id="empresaNome" placeholder="Nome da empresa" required>
+<input id="empresaCnpj" placeholder="CNPJ (opcional)">
+<input id="empresaTelefone" placeholder="Telefone de contato" required>
+<input id="empresaCidade" placeholder="Cidade e estado" required>
+<input id="empresaSite" placeholder="Site ou página (opcional)">
+<button id="salvarEmpresa">Salvar perfil da empresa</button>
+<div id="mensagemEmpresa"></div>
+</form>
+</section>
+
+<section class="formulario" id="publicarVagaBox" style="display:none">
+<h2>📢 Publicar uma vaga</h2>
+<form id="formVaga">
+<input id="vagaCargo" placeholder="Nome do cargo" required>
+<input id="vagaCidade" placeholder="Cidade e estado" required>
+<select id="vagaTipo" required>
+<option value="">Tipo de contratação</option>
+<option>CLT</option><option>Temporário</option><option>Estágio</option>
+<option>Jovem aprendiz</option><option>Freelancer</option>
+<option>Autônomo</option><option>Home office</option>
+</select>
+<input id="vagaSalario" placeholder="Salário (opcional)">
+<textarea id="vagaDescricao" placeholder="Descrição, requisitos e informações da vaga" required></textarea>
+<button id="publicar">📢 Publicar vaga</button>
+<button type="button" class="secundario" onclick="fecharPublicacao()" style="margin-top:9px">Cancelar</button>
+<div id="mensagemVaga"></div>
+</form>
+</section>
+
+<h2>O que você precisa?</h2>
+<section class="recursos">
+<div class="card"><div class="icone">📄</div><h3>Criar currículo</h3><p>Prepare seu currículo profissional gratuitamente.</p></div>
+<div class="card"><div class="icone">🔎</div><h3>Encontrar emprego</h3><p>Pesquise oportunidades por profissão e cidade.</p></div>
+<div class="card"><div class="icone">🎓</div><h3>Primeiro emprego</h3><p>Comece sua carreira com novas oportunidades.</p></div>
+</section>
+
+<h2 id="tituloVagas">Oportunidades de emprego</h2>
+<div id="listaVagas">Carregando oportunidades...</div>
+
+<section class="formulario" id="curriculo">
+<h2>Crie seu currículo em PDF</h2>
+<p>Preencha seus dados e baixe seu currículo.</p>
+<form id="formCurriculo">
+<input name="nome" placeholder="Nome completo" required>
+<input name="telefone" placeholder="Telefone" required>
+<input name="cidade" placeholder="Cidade" required>
+<input name="profissao" placeholder="Profissão desejada" required>
+<select name="escolaridade" required>
+<option value="">Escolaridade</option>
+<option>Ensino fundamental incompleto</option>
+<option>Ensino fundamental completo</option>
+<option>Ensino médio incompleto</option>
+<option>Ensino médio completo</option>
+<option>Ensino superior incompleto</option>
+<option>Ensino superior completo</option>
+</select>
+<input name="experiencia" placeholder="Experiência ou sem experiência" required>
+<button id="gerarPDF">📄 Gerar meu currículo em PDF</button>
+<div id="mensagem"></div>
+</form>
+</section>
 </main>
 
 <footer>
-    <p>© 2026 Emprego Fácil</p>
-    <p>Conectando pessoas a oportunidades.</p>
+<p>© 2026 Emprego Fácil</p>
+<p>Conectando pessoas a oportunidades.</p>
 </footer>
 
 <script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    GoogleAuthProvider,
-    signInWithPopup,
-    onAuthStateChanged,
-    signOut,
-    sendPasswordResetEmail
+ getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+ GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,
+ sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
 import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc,
-    serverTimestamp,
-    collection,
-    addDoc,
-    getDocs,
-    query,
-    where
+ getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,
+ addDoc,getDocs,query,where,deleteDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-const firebaseConfig = {
-    apiKey: "AIzaSyA7wsveRzzrmZoDrDBFaQPrdcb3hMogMRQ",
-    authDomain: "emprego-facil-a1126.firebaseapp.com",
-    projectId: "emprego-facil-a1126",
-    storageBucket: "emprego-facil-a1126.firebasestorage.app",
-    messagingSenderId: "891654732185",
-    appId: "1:891654732185:web:7c2dc55c8a2526cd0ffb08",
-    measurementId: "G-6X5JW138P2"
+const firebaseConfig={
+ apiKey:"AIzaSyA7wsveRzzrmZoDrDBFaQPrdcb3hMogMRQ",
+ authDomain:"emprego-facil-a1126.firebaseapp.com",
+ projectId:"emprego-facil-a1126",
+ storageBucket:"emprego-facil-a1126.firebasestorage.app",
+ messagingSenderId:"891654732185",
+ appId:"1:891654732185:web:7c2dc55c8a2526cd0ffb08",
+ measurementId:"G-6X5JW138P2"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const googleProvider=new GoogleAuthProvider();
+googleProvider.setCustomParameters({prompt:"select_account"});
 
-const googleProvider = new GoogleAuthProvider();
+let tipoSelecionado="candidato";
+let tipoAtual=null;
+let usuarioAtual=null;
+let vagasAtuais=[];
 
-googleProvider.setCustomParameters({
-    prompt: "select_account"
-});
+const el=id=>document.getElementById(id);
 
-const emailInput = document.getElementById("email");
-const senhaInput = document.getElementById("senha");
-
-function mostrarMensagemAuth(texto, tipo = "") {
-    const elemento = document.getElementById("mensagemAuth");
-    elemento.textContent = texto;
-    elemento.className = tipo;
+function mensagem(id,texto,tipo=""){
+ el(id).textContent=texto;
+ el(id).className=tipo;
 }
 
-function mostrarMensagemPerfil(texto, tipo = "") {
-    const elemento = document.getElementById("mensagemPerfil");
-    elemento.textContent = texto;
-    elemento.className = tipo;
+function erroFirebase(erro){
+ const erros={
+ "auth/email-already-in-use":"Este e-mail já está cadastrado.",
+ "auth/invalid-email":"Digite um e-mail válido.",
+ "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
+ "auth/invalid-credential":"E-mail ou senha incorretos.",
+ "auth/user-not-found":"Conta não encontrada.",
+ "auth/wrong-password":"Senha incorreta.",
+ "auth/popup-blocked":"O navegador bloqueou a janela de login.",
+ "auth/popup-closed-by-user":"A janela de login foi fechada.",
+ "auth/unauthorized-domain":"Domínio não autorizado no Firebase.",
+ "auth/network-request-failed":"Verifique sua conexão com a internet."
+ };
+ return erros[erro.code]||erro.message||"Ocorreu um erro.";
 }
 
-function traduzirErro(erro) {
+function selecionarTipo(tipo){
+ tipoSelecionado=tipo;
+ el("tipoCandidato").classList.toggle("ativo",tipo==="candidato");
+ el("tipoEmpresa").classList.toggle("ativo",tipo==="empresa");
+ el("avisoTipo").textContent=tipo==="candidato"
+ ?"Área do candidato: encontre vagas e acompanhe suas candidaturas."
+ :"Área da empresa: cadastre sua empresa e publique oportunidades.";
+}
+el("tipoCandidato").onclick=()=>selecionarTipo("candidato");
+el("tipoEmpresa").onclick=()=>selecionarTipo("empresa");
 
-    const erros = {
-        "auth/email-already-in-use":
-            "Este e-mail já está cadastrado.",
-
-        "auth/invalid-email":
-            "Digite um e-mail válido.",
-
-        "auth/weak-password":
-            "A senha precisa ter pelo menos 6 caracteres.",
-
-        "auth/invalid-credential":
-            "E-mail ou senha incorretos.",
-
-        "auth/user-not-found":
-            "Não encontramos uma conta com esse e-mail.",
-
-        "auth/wrong-password":
-            "Senha incorreta.",
-
-        "auth/popup-blocked":
-            "O navegador bloqueou a janela de login.",
-
-        "auth/popup-closed-by-user":
-            "A janela de login foi fechada antes de concluir.",
-
-        "auth/unauthorized-domain":
-            "Este domínio não está autorizado no Firebase.",
-
-        "auth/network-request-failed":
-            "Falha na conexão. Verifique sua internet.",
-
-        "auth/operation-not-allowed":
-            "O login com Google não está ativado no Firebase.",
-
-        "auth/too-many-requests":
-            "Muitas tentativas. Aguarde um pouco."
-    };
-
-    return erros[erro.code] ||
-        erro.message ||
-        "Ocorreu um erro. Tente novamente.";
+async function identificarTipo(usuario){
+ const refUsuario=doc(db,"usuarios",usuario.uid);
+ const refEmpresa=doc(db,"empresas",usuario.uid);
+ const [candidato,empresa]=await Promise.all([getDoc(refUsuario),getDoc(refEmpresa)]);
+ if(candidato.exists())return "candidato";
+ if(empresa.exists())return "empresa";
+ if(tipoSelecionado==="empresa"){
+  await setDoc(refEmpresa,{uid:usuario.uid,email:usuario.email||"",tipoConta:"empresa",criadoEm:serverTimestamp()},{merge:true});
+  return "empresa";
+ }
+ await setDoc(refUsuario,{uid:usuario.uid,email:usuario.email||"",tipoConta:"candidato",criadoEm:serverTimestamp()},{merge:true});
+ return "candidato";
 }
 
-// CADASTRO
-document.getElementById("botaoCadastrar")
-.addEventListener("click", async () => {
-
-    const email = emailInput.value.trim();
-    const senha = senhaInput.value;
-
-    if (!email || !senha) {
-        mostrarMensagemAuth(
-            "Informe seu e-mail e sua senha.",
-            "erro"
-        );
-        return;
-    }
-
-    try {
-
-        mostrarMensagemAuth("Criando sua conta...");
-
-        await createUserWithEmailAndPassword(
-            auth,
-            email,
-            senha
-        );
-
-        mostrarMensagemAuth(
-            "Conta criada com sucesso!",
-            "sucesso"
-        );
-
-    } catch (erro) {
-
-        mostrarMensagemAuth(traduzirErro(erro), "erro");
-    }
-});
-
-// LOGIN COM E-MAIL
-document.getElementById("botaoEntrar")
-.addEventListener("click", async () => {
-
-    const email = emailInput.value.trim();
-    const senha = senhaInput.value;
-
-    if (!email || !senha) {
-        mostrarMensagemAuth(
-            "Informe seu e-mail e sua senha.",
-            "erro"
-        );
-        return;
-    }
-
-    try {
-
-        mostrarMensagemAuth("Entrando...");
-
-        await signInWithEmailAndPassword(
-            auth,
-            email,
-            senha
-        );
-
-        mostrarMensagemAuth(
-            "Login realizado com sucesso!",
-            "sucesso"
-        );
-
-    } catch (erro) {
-
-        mostrarMensagemAuth(traduzirErro(erro), "erro");
-    }
-});
-
-// LOGIN GOOGLE
-document.getElementById("botaoGoogle")
-.addEventListener("click", async () => {
-
-    try {
-
-        mostrarMensagemAuth("Conectando com Google...");
-
-        await signInWithPopup(auth, googleProvider);
-
-        mostrarMensagemAuth(
-            "Login Google realizado com sucesso!",
-            "sucesso"
-        );
-
-    } catch (erro) {
-
-        mostrarMensagemAuth(traduzirErro(erro), "erro");
-    }
-});
-
-// RECUPERAÇÃO DE SENHA
-document.getElementById("botaoRecuperar")
-.addEventListener("click", async () => {
-
-    const email = emailInput.value.trim();
-
-    if (!email) {
-        mostrarMensagemAuth(
-            "Digite seu e-mail primeiro.",
-            "erro"
-        );
-        return;
-    }
-
-    try {
-
-        await sendPasswordResetEmail(auth, email);
-
-        mostrarMensagemAuth(
-            "Enviamos um link de recuperação para seu e-mail.",
-            "sucesso"
-        );
-
-    } catch (erro) {
-
-        mostrarMensagemAuth(traduzirErro(erro), "erro");
-    }
-});
-
-// SAIR
-document.getElementById("botaoSair")
-.addEventListener("click", async () => {
-
-    try {
-
-        await signOut(auth);
-
-        mostrarMensagemAuth(
-            "Você saiu da sua conta.",
-            "sucesso"
-        );
-
-    } catch (erro) {
-
-        mostrarMensagemAuth(traduzirErro(erro), "erro");
-    }
-});
-
-// CARREGAR PERFIL
-async function carregarPerfil(usuario) {
-
-    const referencia = doc(db, "usuarios", usuario.uid);
-
-    try {
-
-        mostrarMensagemPerfil("Carregando seu perfil...");
-
-        const resultado = await getDoc(referencia);
-
-        if (resultado.exists()) {
-
-            const dados = resultado.data();
-
-            document.getElementById("perfilNome").value =
-                dados.nome || "";
-
-            document.getElementById("perfilTelefone").value =
-                dados.telefone || "";
-
-            document.getElementById("perfilCidade").value =
-                dados.cidade || "";
-
-            document.getElementById("perfilProfissao").value =
-                dados.profissao || "";
-
-            document.getElementById("perfilEscolaridade").value =
-                dados.escolaridade || "";
-
-            document.getElementById("perfilExperiencia").value =
-                dados.experiencia || "";
-
-            mostrarMensagemPerfil(
-                "Seu perfil foi carregado.",
-                "sucesso"
-            );
-
-        } else {
-
-            document.getElementById("formPerfil").reset();
-
-            if (usuario.displayName) {
-                document.getElementById("perfilNome").value =
-                    usuario.displayName;
-            }
-
-            mostrarMensagemPerfil(
-                "Complete seus dados e salve seu perfil."
-            );
-        }
-
-    } catch (erro) {
-
-        console.error("Erro ao carregar perfil:", erro);
-
-        mostrarMensagemPerfil(
-            "Não foi possível carregar seu perfil. Verifique as regras do Firestore.",
-            "erro"
-        );
-    }
-}
-
-// SALVAR PERFIL
-document.getElementById("formPerfil")
-.addEventListener("submit", async (event) => {
-
-    event.preventDefault();
-
-    const usuario = auth.currentUser;
-
-    if (!usuario) {
-        mostrarMensagemPerfil(
-            "Entre na sua conta para salvar o perfil.",
-            "erro"
-        );
-        return;
-    }
-
-    const botao = document.getElementById("botaoSalvarPerfil");
-
-    const dados = {
-        nome: document.getElementById("perfilNome").value.trim(),
-        telefone: document.getElementById("perfilTelefone").value.trim(),
-        cidade: document.getElementById("perfilCidade").value.trim(),
-        profissao: document.getElementById("perfilProfissao").value.trim(),
-        escolaridade: document.getElementById("perfilEscolaridade").value,
-        experiencia: document.getElementById("perfilExperiencia").value.trim(),
-        email: usuario.email || "",
-        uid: usuario.uid,
-        atualizadoEm: serverTimestamp()
-    };
-
-    if (
-        !dados.nome ||
-        !dados.telefone ||
-        !dados.cidade ||
-        !dados.profissao ||
-        !dados.escolaridade ||
-        !dados.experiencia
-    ) {
-        mostrarMensagemPerfil("Preencha todos os campos.", "erro");
-        return;
-    }
-
-    botao.disabled = true;
-    botao.textContent = "Salvando...";
-
-    try {
-
-        await setDoc(
-            doc(db, "usuarios", usuario.uid),
-            dados,
-            { merge: true }
-        );
-
-        mostrarMensagemPerfil(
-            "Perfil salvo com sucesso! Seus dados estão no Firestore.",
-            "sucesso"
-        );
-
-        await atualizarPainel(usuario);
-
-    } catch (erro) {
-
-        console.error("Erro ao salvar perfil:", erro);
-
-        mostrarMensagemPerfil(
-            "Não foi possível salvar. Verifique a conexão e as regras do Firestore.",
-            "erro"
-        );
-
-    } finally {
-
-        botao.disabled = false;
-        botao.textContent = "💾 Salvar meu perfil";
-    }
-});
-
-// ATUALIZAR PAINEL
-async function atualizarPainel(usuario) {
-
-    const painel = document.getElementById("painelCandidato");
-    const boasVindas = document.getElementById("painelBoasVindas");
-    const resumo = document.getElementById("resumoPerfil");
-
-    if (!usuario) {
-        painel.style.display = "none";
-        return;
-    }
-
-    painel.style.display = "block";
-
-    boasVindas.textContent =
-        "Bem-vindo ao seu painel, " +
-        (usuario.displayName || usuario.email || "candidato") + "!";
-
-    try {
-
-        const referencia = doc(db, "usuarios", usuario.uid);
-        const resultado = await getDoc(referencia);
-
-        if (resultado.exists()) {
-
-            const dados = resultado.data();
-
-            resumo.textContent =
-                "Nome: " + (dados.nome || "Não informado") +
-                " | Cidade: " + (dados.cidade || "Não informada") +
-                " | Profissão: " + (dados.profissao || "Não informada");
-
-        } else {
-
-            resumo.textContent =
-                "Complete seu perfil para visualizar seus dados.";
-        }
-
-    } catch (erro) {
-
-        console.error("Erro no painel:", erro);
-
-        resumo.textContent =
-            "Não foi possível carregar o resumo do perfil.";
-    }
-}
-
-// CARREGAR CANDIDATURAS
-async function carregarMinhasCandidaturas(usuario) {
-
-    const resumo = document.getElementById("resumoCandidaturas");
-    const lista = document.getElementById("listaCandidaturas");
-
-    if (!usuario) {
-        resumo.textContent = "Entre na sua conta para acompanhar suas candidaturas.";
-        lista.replaceChildren();
-        return;
-    }
-
-    resumo.textContent = "Carregando suas candidaturas...";
-    lista.replaceChildren();
-
-    try {
-
-        const referencia = collection(
-            db,
-            "usuarios",
-            usuario.uid,
-            "candidaturas"
-        );
-
-        const resultado = await getDocs(referencia);
-
-        if (resultado.empty) {
-            resumo.textContent = "Você ainda não se candidatou a nenhuma vaga.";
-            return;
-        }
-
-        resumo.textContent =
-            "Você tem " + resultado.size +
-            (resultado.size === 1
-                ? " candidatura registrada."
-                : " candidaturas registradas.");
-
-        resultado.forEach((documento) => {
-
-            const dados = documento.data();
-
-            const item = document.createElement("div");
-            item.className = "candidatura-item";
-
-            const cargo = document.createElement("strong");
-            cargo.textContent = dados.cargo || "Vaga";
-
-            const cidade = document.createElement("p");
-            cidade.textContent = "📍 " + (dados.cidade || "Cidade não informada");
-
-            const tipo = document.createElement("p");
-            tipo.textContent = "💼 " + (dados.tipo || "Tipo não informado");
-
-            const status = document.createElement("p");
-            status.className = "status-candidatura";
-            status.textContent = "Status: " + (dados.status || "Registrada");
-
-            item.append(cargo, cidade, tipo, status);
-            lista.appendChild(item);
-        });
-
-    } catch (erro) {
-
-        console.error("Erro ao carregar candidaturas:", erro);
-
-        resumo.textContent =
-            "Não foi possível carregar suas candidaturas. Verifique as regras do Firestore.";
-    }
-}
-
-// REGISTRAR CANDIDATURA
-async function registrarCandidatura(vaga, botao) {
-
-    const usuario = auth.currentUser;
-
-    if (!usuario) {
-
-        mostrarMensagemAuth(
-            "Entre na sua conta antes de se candidatar.",
-            "erro"
-        );
-
-        document.querySelector(".auth-box").scrollIntoView({
-            behavior: "smooth"
-        });
-
-        return;
-    }
-
-    if (!vaga || !vaga.cargo || !vaga.cidade) {
-        alert("Não foi possível identificar os dados desta vaga.");
-        return;
-    }
-
-    const textoOriginal = botao.textContent;
-
-    botao.disabled = true;
-    botao.textContent = "Verificando...";
-
-    try {
-
-        // Verifica se o candidato já possui perfil completo.
-        const perfilReferencia = doc(
-            db,
-            "usuarios",
-            usuario.uid
-        );
-
-        const perfilResultado = await getDoc(perfilReferencia);
-
-        if (!perfilResultado.exists()) {
-
-            alert("Complete e salve seu perfil antes de se candidatar.");
-
-            document.getElementById("perfilBox").scrollIntoView({
-                behavior: "smooth"
-            });
-
-            return;
-        }
-
-        const perfil = perfilResultado.data();
-
-        if (
-            !perfil.nome ||
-            !perfil.telefone ||
-            !perfil.cidade ||
-            !perfil.profissao
-        ) {
-
-            alert("Complete seus dados profissionais antes de se candidatar.");
-
-            document.getElementById("perfilBox").scrollIntoView({
-                behavior: "smooth"
-            });
-
-            return;
-        }
-
-        // Cria uma identificação da vaga para evitar duplicidade.
-        const normalizar = texto =>
-            String(texto || "")
-                .trim()
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "");
-
-        const vagaId = [
-            normalizar(vaga.cargo),
-            normalizar(vaga.cidade),
-            normalizar(vaga.tipo)
-        ].join("|");
-
-        const candidaturasReferencia = collection(
-            db,
-            "usuarios",
-            usuario.uid,
-            "candidaturas"
-        );
-
-        const consultaDuplicada = query(
-            candidaturasReferencia,
-            where("vagaId", "==", vagaId)
-        );
-
-        const duplicadas = await getDocs(consultaDuplicada);
-
-        if (!duplicadas.empty) {
-
-            alert("Você já se candidatou a esta vaga.");
-
-            botao.textContent = "Já se candidatou";
-            return;
-        }
-
-        botao.textContent = "Registrando...";
-
-        await addDoc(candidaturasReferencia, {
-
-            vagaId: vagaId,
-            cargo: String(vaga.cargo),
-            cidade: String(vaga.cidade),
-            tipo: String(vaga.tipo || "Não informado"),
-            status: "Candidatura registrada",
-            nomeCandidato: perfil.nome,
-            emailCandidato: usuario.email || "",
-            criadoEm: serverTimestamp()
-
-        });
-
-        alert("Sua candidatura foi registrada com sucesso!");
-
-        botao.textContent = "Candidatura registrada";
-
-        await carregarMinhasCandidaturas(usuario);
-
-    } catch (erro) {
-
-        console.error("Erro ao registrar candidatura:", erro);
-
-        alert(
-            "Não foi possível registrar sua candidatura. " +
-            "Verifique sua conexão e as regras do Firestore."
-        );
-
-        botao.textContent = textoOriginal;
-
-    } finally {
-
-        botao.disabled = false;
-    }
-}
-
-// NAVEGAÇÃO DO PAINEL
-window.editarMeuPerfil = function() {
-
-    document.getElementById("perfilBox").scrollIntoView({
-        behavior: "smooth"
-    });
+// CRIAR CONTA
+el("cadastrar").onclick=async()=>{
+ const email=el("email").value.trim(),senha=el("senha").value;
+ if(!email||!senha)return mensagem("mensagemAuth","Informe e-mail e senha.","erro");
+ if(senha.length<6)return mensagem("mensagemAuth","A senha precisa ter pelo menos 6 caracteres.","erro");
+ try{
+  mensagem("mensagemAuth","Criando sua conta...");
+  const resultado=await createUserWithEmailAndPassword(auth,email,senha);
+  const tipo=tipoSelecionado;
+  const caminho=tipo==="empresa"?"empresas":"usuarios";
+  await setDoc(doc(db,caminho,resultado.user.uid),{
+   uid:resultado.user.uid,email:resultado.user.email||"",
+   tipoConta:tipo,criadoEm:serverTimestamp()
+  },{merge:true});
+  mensagem("mensagemAuth","Conta criada com sucesso!","sucesso");
+ }catch(e){
+  console.error(e);mensagem("mensagemAuth",erroFirebase(e),"erro");
+ }
 };
 
-window.irParaVagas = function() {
-
-    document.getElementById("tituloVagas").scrollIntoView({
-        behavior: "smooth"
-    });
+// ENTRAR
+el("entrar").onclick=async()=>{
+ const email=el("email").value.trim(),senha=el("senha").value;
+ if(!email||!senha)return mensagem("mensagemAuth","Informe e-mail e senha.","erro");
+ try{
+  mensagem("mensagemAuth","Entrando...");
+  await signInWithEmailAndPassword(auth,email,senha);
+  mensagem("mensagemAuth","Login realizado!","sucesso");
+ }catch(e){mensagem("mensagemAuth",erroFirebase(e),"erro");}
 };
 
-window.irParaCurriculo = function() {
-
-    document.getElementById("curriculo").scrollIntoView({
-        behavior: "smooth"
-    });
+// GOOGLE
+el("google").onclick=async()=>{
+ try{
+  mensagem("mensagemAuth","Conectando com Google...");
+  await signInWithPopup(auth,googleProvider);
+  mensagem("mensagemAuth","Login Google realizado!","sucesso");
+ }catch(e){console.error(e);mensagem("mensagemAuth",erroFirebase(e),"erro");}
 };
 
-// ESTADO DA CONTA
-onAuthStateChanged(auth, async (usuario) => {
+// RECUPERAR SENHA
+el("recuperar").onclick=async()=>{
+ const email=el("email").value.trim();
+ if(!email)return mensagem("mensagemAuth","Digite seu e-mail primeiro.","erro");
+ try{
+  await sendPasswordResetEmail(auth,email);
+  mensagem("mensagemAuth","Link de recuperação enviado para seu e-mail.","sucesso");
+ }catch(e){mensagem("mensagemAuth",erroFirebase(e),"erro");}
+};
 
-    const formulario = document.getElementById("formAuth");
-    const areaUsuario = document.getElementById("areaUsuario");
-    const usuarioLogado = document.getElementById("usuarioLogado");
-    const perfilBox = document.getElementById("perfilBox");
+el("sair").onclick=async()=>{
+ try{await signOut(auth);mensagem("mensagemAuth","Você saiu da sua conta.","sucesso");}
+ catch(e){mensagem("mensagemAuth",erroFirebase(e),"erro");}
+};
 
-    if (usuario) {
-
-        formulario.style.display = "none";
-        areaUsuario.style.display = "block";
-        perfilBox.style.display = "block";
-
-        usuarioLogado.textContent =
-            "Conectado como: " +
-            (usuario.email || usuario.displayName || "Conta Google");
-
-        await carregarPerfil(usuario);
-        await atualizarPainel(usuario);
-        await carregarMinhasCandidaturas(usuario);
-
-    } else {
-
-        formulario.style.display = "block";
-        areaUsuario.style.display = "none";
-        perfilBox.style.display = "none";
-
-        document.getElementById("formPerfil").reset();
-
-        await atualizarPainel(null);
-        await carregarMinhasCandidaturas(null);
-    }
-});
-
-// VAGAS
-let todasVagas = [];
-
-async function carregarVagas() {
-
-    const lista = document.getElementById("listaVagas");
-
-    try {
-
-        const resposta = await fetch("/vagas");
-
-        if (!resposta.ok) {
-            throw new Error("Falha ao consultar vagas.");
-        }
-
-        todasVagas = await resposta.json();
-
-        mostrarVagas(todasVagas);
-
-    } catch (erro) {
-
-        console.error("Erro ao carregar vagas:", erro);
-
-        lista.textContent =
-            "Não foi possível carregar as oportunidades.";
-    }
+// PERFIL DO CANDIDATO
+async function carregarPerfil(usuario){
+ try{
+  const resultado=await getDoc(doc(db,"usuarios",usuario.uid));
+  if(!resultado.exists())return;
+  const d=resultado.data();
+  el("perfilNome").value=d.nome||"";
+  el("perfilTelefone").value=d.telefone||"";
+  el("perfilCidade").value=d.cidade||"";
+  el("perfilProfissao").value=d.profissao||"";
+  el("perfilEscolaridade").value=d.escolaridade||"";
+  el("perfilExperiencia").value=d.experiencia||"";
+ }catch(e){console.error("Erro perfil:",e);mensagem("mensagemPerfil","Não foi possível carregar o perfil.","erro");}
 }
 
-function mostrarVagas(vagas) {
-
-    const lista = document.getElementById("listaVagas");
-
-    if (!vagas.length) {
-        lista.textContent =
-            "Nenhuma oportunidade encontrada.";
-        return;
-    }
-
-    lista.replaceChildren();
-
-    vagas.forEach(vaga => {
-
-        const card = document.createElement("div");
-        card.className = "vaga";
-
-        const cargo = document.createElement("h3");
-        cargo.textContent = vaga.cargo || "Vaga disponível";
-
-        const cidade = document.createElement("p");
-        cidade.textContent = "📍 " + (vaga.cidade || "Cidade não informada");
-
-        const tipo = document.createElement("p");
-        tipo.textContent = "💼 " + (vaga.tipo || "Tipo não informado");
-
-        const botao = document.createElement("button");
-        botao.type = "button";
-        botao.textContent = "📨 Candidatar-se";
-
-        botao.addEventListener("click", () => {
-            registrarCandidatura(vaga, botao);
-        });
-
-        card.append(cargo, cidade, tipo, botao);
-        lista.appendChild(card);
-    });
-}
-
-window.buscarVagas = function() {
-
-    const termo = document.getElementById("pesquisa")
-        .value.toLowerCase().trim();
-
-    const filtradas = todasVagas.filter(vaga =>
-        String(vaga.cargo || "").toLowerCase().includes(termo) ||
-        String(vaga.cidade || "").toLowerCase().includes(termo)
-    );
-
-    mostrarVagas(filtradas);
+el("formPerfil").onsubmit=async event=>{
+ event.preventDefault();
+ const usuario=auth.currentUser;
+ if(!usuario||tipoAtual!=="candidato")return mensagem("mensagemPerfil","Entre em uma conta de candidato.","erro");
+ const dados={
+  uid:usuario.uid,email:usuario.email||"",tipoConta:"candidato",
+  nome:el("perfilNome").value.trim(),
+  telefone:el("perfilTelefone").value.trim(),
+  cidade:el("perfilCidade").value.trim(),
+  profissao:el("perfilProfissao").value.trim(),
+  escolaridade:el("perfilEscolaridade").value,
+  experiencia:el("perfilExperiencia").value.trim(),
+  atualizadoEm:serverTimestamp()
+ };
+ if(Object.values(dados).some(v=>v===""))return mensagem("mensagemPerfil","Preencha todos os campos.","erro");
+ el("salvarPerfil").disabled=true;
+ try{
+  await setDoc(doc(db,"usuarios",usuario.uid),dados,{merge:true});
+  mensagem("mensagemPerfil","Perfil salvo com sucesso! Seus dados estão no Firestore.","sucesso");
+  await atualizarResumo(usuario);
+ }catch(e){console.error(e);mensagem("mensagemPerfil","Não foi possível salvar o perfil. Verifique as regras do Firestore.","erro");}
+ finally{el("salvarPerfil").disabled=false;}
 };
 
-// GERADOR DE CURRÍCULO PDF
-document.getElementById("formCurriculo")
-.addEventListener("submit", async function(event) {
+async function atualizarResumo(usuario){
+ try{
+  const r=await getDoc(doc(db,"usuarios",usuario.uid));
+  if(r.exists()){
+   const d=r.data();
+   el("resumoPerfil").textContent="Nome: "+(d.nome||"Não informado")+" | Cidade: "+(d.cidade||"Não informada")+" | Profissão: "+(d.profissao||"Não informada");
+  }else el("resumoPerfil").textContent="Complete seu perfil.";
+ }catch(e){el("resumoPerfil").textContent="Não foi possível carregar seus dados.";}
+}
 
-    event.preventDefault();
+// PERFIL DA EMPRESA
+async function carregarPerfilEmpresa(usuario){
+ try{
+  const r=await getDoc(doc(db,"empresas",usuario.uid));
+  if(r.exists()){
+   const d=r.data();
+   el("empresaNome").value=d.nome||"";
+   el("empresaCnpj").value=d.cnpj||"";
+   el("empresaTelefone").value=d.telefone||"";
+   el("empresaCidade").value=d.cidade||"";
+   el("empresaSite").value=d.site||"";
+   el("resumoEmpresa").textContent=(d.nome||"Empresa")+" | "+(d.cidade||"Cidade não informada");
+   el("boasVindasEmpresa").textContent="Bem-vindo, "+(d.nome||usuario.email)+"!";
+  }else{
+   el("resumoEmpresa").textContent="Complete o perfil da sua empresa.";
+   el("boasVindasEmpresa").textContent="Bem-vindo ao painel da empresa!";
+  }
+ }catch(e){console.error(e);el("resumoEmpresa").textContent="Erro ao carregar empresa.";}
+}
 
-    const mensagem = document.getElementById("mensagem");
-    const botao = document.getElementById("botaoPDF");
+el("formEmpresa").onsubmit=async event=>{
+ event.preventDefault();
+ const u=auth.currentUser;
+ if(!u||tipoAtual!=="empresa")return mensagem("mensagemEmpresa","Entre em uma conta de empresa.","erro");
+ const dados={
+  uid:u.uid,email:u.email||"",tipoConta:"empresa",
+  nome:el("empresaNome").value.trim(),cnpj:el("empresaCnpj").value.trim(),
+  telefone:el("empresaTelefone").value.trim(),cidade:el("empresaCidade").value.trim(),
+  site:el("empresaSite").value.trim(),atualizadoEm:serverTimestamp()
+ };
+ if(!dados.nome||!dados.telefone||!dados.cidade)return mensagem("mensagemEmpresa","Preencha nome, telefone e cidade.","erro");
+ el("salvarEmpresa").disabled=true;
+ try{
+  await setDoc(doc(db,"empresas",u.uid),dados,{merge:true});
+  mensagem("mensagemEmpresa","Perfil da empresa salvo com sucesso!","sucesso");
+  await carregarPerfilEmpresa(u);
+ }catch(e){console.error(e);mensagem("mensagemEmpresa","Não foi possível salvar. Verifique as regras do Firestore.","erro");}
+ finally{el("salvarEmpresa").disabled=false;}
+};
 
-    const dados = Object.fromEntries(
-        new FormData(this).entries()
-    );
+// PUBLICAR VAGA
+el("formVaga").onsubmit=async event=>{
+ event.preventDefault();
+ const u=auth.currentUser;
+ if(!u||tipoAtual!=="empresa")return mensagem("mensagemVaga","Entre em uma conta de empresa.","erro");
+ el("publicar").disabled=true;
+ try{
+  const r=await getDoc(doc(db,"empresas",u.uid));
+  if(!r.exists())throw new Error("Salve primeiro o perfil da empresa.");
+  const empresa=r.data();
+  const vaga={
+   empresaId:u.uid,empresaNome:empresa.nome||"",
+   cargo:el("vagaCargo").value.trim(),
+   cidade:el("vagaCidade").value.trim(),
+   tipo:el("vagaTipo").value,
+   salario:el("vagaSalario").value.trim(),
+   descricao:el("vagaDescricao").value.trim(),
+   status:"ativa",criadoEm:serverTimestamp()
+  };
+  if(!vaga.cargo||!vaga.cidade||!vaga.tipo||!vaga.descricao)throw new Error("Preencha todos os campos obrigatórios.");
+  await addDoc(collection(db,"vagas"),vaga);
+  mensagem("mensagemVaga","Vaga publicada com sucesso!","sucesso");
+  el("formVaga").reset();
+  await carregarMinhasVagas(u);
+  await carregarVagas();
+ }catch(e){console.error(e);mensagem("mensagemVaga",e.message||"Erro ao publicar vaga.","erro");}
+ finally{el("publicar").disabled=false;}
+};
 
-    mensagem.textContent = "";
-    mensagem.className = "";
+// VAGAS DA EMPRESA
+async function carregarMinhasVagas(usuario){
+ const lista=el("minhasVagas");
+ lista.textContent="Carregando...";
+ try{
+  const q=query(collection(db,"vagas"),where("empresaId","==",usuario.uid));
+  const resultado=await getDocs(q);
+  lista.replaceChildren();
+  if(resultado.empty){lista.textContent="Você ainda não publicou vagas.";return;}
+  resultado.forEach(d=>{
+   const dados=d.data(),item=document.createElement("div");
+   item.className="vaga-empresa";
+   const titulo=document.createElement("h3");titulo.textContent=dados.cargo||"Vaga";
+   const cidade=document.createElement("p");cidade.textContent="📍 "+(dados.cidade||"");
+   const tipo=document.createElement("p");tipo.textContent="💼 "+(dados.tipo||"");
+   const excluir=document.createElement("button");excluir.className="excluir";excluir.textContent="Excluir vaga";
+   excluir.onclick=async()=>{
+    if(!confirm("Deseja excluir esta vaga?"))return;
+    try{await deleteDoc(doc(db,"vagas",d.id));await carregarMinhasVagas(usuario);await carregarVagas();}
+    catch(e){alert("Não foi possível excluir esta vaga.");}
+   };
+   item.append(titulo,cidade,tipo,excluir);lista.appendChild(item);
+  });
+ }catch(e){console.error(e);lista.textContent="Não foi possível carregar suas vagas. Verifique as regras do Firestore.";}
+}
 
-    botao.disabled = true;
-    botao.textContent = "Gerando seu currículo...";
+// CANDIDATURAS
+async function carregarCandidaturas(usuario){
+ const resumo=el("resumoCandidaturas"),lista=el("listaCandidaturas");
+ lista.replaceChildren();
+ if(!usuario){resumo.textContent="Entre para acompanhar suas candidaturas.";return;}
+ try{
+  const r=await getDocs(collection(db,"usuarios",usuario.uid,"candidaturas"));
+  if(r.empty){resumo.textContent="Você ainda não se candidatou a nenhuma vaga.";return;}
+  resumo.textContent="Você tem "+r.size+" candidatura(s) registrada(s).";
+  r.forEach(d=>{
+   const dados=d.data(),item=document.createElement("div");
+   item.className="candidatura";
+   const cargo=document.createElement("strong");cargo.textContent=dados.cargo||"Vaga";
+   const cidade=document.createElement("p");cidade.textContent="📍 "+(dados.cidade||"");
+   const tipo=document.createElement("p");tipo.textContent="💼 "+(dados.tipo||"");
+   const status=document.createElement("p");status.className="status";status.textContent="Status: "+(dados.status||"Registrada");
+   item.append(cargo,cidade,tipo,status);lista.appendChild(item);
+  });
+ }catch(e){console.error(e);resumo.textContent="Não foi possível carregar candidaturas. Verifique as regras do Firestore.";}
+}
 
-    try {
+async function candidatar(vaga,botao){
+ const u=auth.currentUser;
+ if(!u||tipoAtual!=="candidato"){
+  alert("Entre em uma conta de candidato antes de se candidatar.");
+  document.querySelector(".auth-box").scrollIntoView({behavior:"smooth"});return;
+ }
+ botao.disabled=true;
+ try{
+  const perfil=await getDoc(doc(db,"usuarios",u.uid));
+  if(!perfil.exists()||!perfil.data().nome||!perfil.data().telefone||!perfil.data().profissao){
+   alert("Complete e salve seu perfil antes de se candidatar.");
+   editarPerfil();return;
+  }
+  const vagaId=vaga.id||[vaga.cargo,vaga.cidade,vaga.tipo].join("|").toLowerCase();
+  const ref=collection(db,"usuarios",u.uid,"candidaturas");
+  const repetida=await getDocs(query(ref,where("vagaId","==",vagaId)));
+  if(!repetida.empty){alert("Você já se candidatou a esta vaga.");botao.textContent="Já se candidatou";return;}
+  await addDoc(ref,{
+   vagaId,cargo:vaga.cargo,cidade:vaga.cidade,tipo:vaga.tipo||"",
+   empresaNome:vaga.empresaNome||"",status:"Candidatura registrada",
+   nomeCandidato:perfil.data().nome,emailCandidato:u.email||"",
+   criadoEm:serverTimestamp()
+  });
+  alert("Sua candidatura foi registrada com sucesso!");
+  botao.textContent="Candidatura registrada";
+  await carregarCandidaturas(u);
+ }catch(e){console.error(e);alert("Não foi possível registrar sua candidatura. Verifique as regras do Firestore.");}
+ finally{botao.disabled=false;}
+}
 
-        const resposta = await fetch("/curriculo/pdf", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(dados)
-        });
+// MOSTRAR VAGAS
+function mostrarVagas(vagas){
+ const lista=el("listaVagas");
+ lista.replaceChildren();
+ if(!vagas.length){lista.textContent="Nenhuma vaga encontrada.";return;}
+ vagas.forEach(v=>{
+  const card=document.createElement("div");card.className="vaga";
+  const titulo=document.createElement("h3");titulo.textContent=v.cargo||"Oportunidade";
+  const empresa=document.createElement("p");empresa.textContent="🏢 "+(v.empresaNome||"Emprego Fácil");
+  const cidade=document.createElement("p");cidade.textContent="📍 "+(v.cidade||"");
+  const tipo=document.createElement("p");tipo.textContent="💼 "+(v.tipo||"");
+  const salario=document.createElement("p");salario.textContent=v.salario?"💰 "+v.salario:"";
+  const descricao=document.createElement("p");descricao.textContent=v.descricao||"Consulte os detalhes desta oportunidade.";
+  const botao=document.createElement("button");botao.textContent="Candidatar-se";
+  botao.onclick=()=>candidatar(v,botao);
+  card.append(titulo,empresa,cidade,tipo,salario,descricao,botao);
+  lista.appendChild(card);
+ });
+}
 
-        if (!resposta.ok) {
+async function carregarVagas(){
+ const lista=el("listaVagas");
+ lista.textContent="Carregando oportunidades...";
+ let demonstracao=[],empresas=[];
+ try{
+  const resposta=await fetch("/vagas");
+  if(resposta.ok){
+   const dados=await resposta.json();
+   if(Array.isArray(dados))demonstracao=dados;
+  }
+ }catch(e){console.log("Vagas de demonstração indisponíveis.",e);}
+ try{
+  const r=await getDocs(collection(db,"vagas"));
+  r.forEach(d=>{
+   const dados=d.data();
+   if(dados.status!=="inativa")empresas.push({...dados,id:d.id});
+  });
+ }catch(e){console.log("Não foi possível consultar vagas do Firestore.",e);}
+ vagasAtuais=[...empresas,...demonstracao.map(v=>({...v,id:v.id||null}))];
+ mostrarVagas(vagasAtuais);
+}
 
-            const erro = await resposta.json().catch(() => ({}));
+window.buscarVagas=()=>{
+ const termo=el("pesquisa").value.trim().toLowerCase();
+ const filtradas=vagasAtuais.filter(v=>
+  (v.cargo||"").toLowerCase().includes(termo)||
+  (v.cidade||"").toLowerCase().includes(termo)||
+  (v.tipo||"").toLowerCase().includes(termo)
+ );
+ mostrarVagas(filtradas);
+};
 
-            throw new Error(
-                erro.detail || "Não foi possível gerar o currículo."
-            );
-        }
+// NAVEGAÇÃO
+window.editarPerfil=()=>el("perfilBox").scrollIntoView({behavior:"smooth"});
+window.irVagas=()=>el("tituloVagas").scrollIntoView({behavior:"smooth"});
+window.irCurriculo=()=>el("curriculo").scrollIntoView({behavior:"smooth"});
+window.editarEmpresa=()=>el("perfilEmpresaBox").scrollIntoView({behavior:"smooth"});
+window.mostrarPublicacao=()=>{
+ el("publicarVagaBox").style.display="block";
+ el("publicarVagaBox").scrollIntoView({behavior:"smooth"});
+};
+window.fecharPublicacao=()=>el("publicarVagaBox").style.display="none";
 
-        const arquivo = await resposta.blob();
-
-        if (arquivo.type !== "application/pdf") {
-            throw new Error(
-                "O servidor não retornou um PDF válido."
-            );
-        }
-
-        const url = URL.createObjectURL(arquivo);
-
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "curriculo-emprego-facil.pdf";
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-
-        mensagem.textContent =
-            "Currículo gerado! Confira seus downloads.";
-
-        mensagem.className = "sucesso";
-
-        this.reset();
-
-    } catch (erro) {
-
-        mensagem.textContent =
-            erro.message ||
-            "Erro ao gerar currículo. Tente novamente.";
-
-        mensagem.className = "erro";
-
-    } finally {
-
-        botao.disabled = false;
-        botao.textContent = "📄 Gerar meu currículo em PDF";
-    }
+// LOGIN E PAINÉIS
+onAuthStateChanged(auth,async usuario=>{
+ usuarioAtual=usuario||null;
+ if(!usuario){
+  tipoAtual=null;
+  el("formAuth").style.display="block";
+  el("areaUsuario").style.display="none";
+  ["painelCandidato","perfilBox","painelEmpresa","perfilEmpresaBox","publicarVagaBox"].forEach(id=>el(id).style.display="none");
+  await carregarCandidaturas(null);
+  return;
+ }
+ el("formAuth").style.display="none";
+ el("areaUsuario").style.display="block";
+ el("usuarioLogado").textContent="Conectado como: "+(usuario.email||usuario.displayName||"Conta Google");
+ ["painelCandidato","perfilBox","painelEmpresa","perfilEmpresaBox","publicarVagaBox"].forEach(id=>el(id).style.display="none");
+ try{
+  tipoAtual=await identificarTipo(usuario);
+  selecionarTipo(tipoAtual);
+  if(tipoAtual==="candidato"){
+   el("painelCandidato").style.display="block";
+   el("perfilBox").style.display="block";
+   el("boasVindas").textContent="Bem-vindo ao seu painel, "+(usuario.displayName||usuario.email)+"!";
+   await carregarPerfil(usuario);
+   await atualizarResumo(usuario);
+   await carregarCandidaturas(usuario);
+  }else{
+   el("painelEmpresa").style.display="block";
+   el("perfilEmpresaBox").style.display="block";
+   await carregarPerfilEmpresa(usuario);
+   await carregarMinhasVagas(usuario);
+  }
+ }catch(e){
+  console.error("Erro ao carregar conta:",e);
+  mensagem("mensagemAuth","Não foi possível carregar sua conta. Verifique as regras do Firestore.","erro");
+ }
 });
+
+// GERAR CURRÍCULO PDF PELO BACKEND
+el("formCurriculo").onsubmit=async event=>{
+ event.preventDefault();
+ const botao=el("gerarPDF");
+ const mensagemPDF=el("mensagem");
+ botao.disabled=true;botao.textContent="Gerando PDF...";
+ mensagemPDF.textContent="Aguarde...";
+ mensagemPDF.className="";
+ try{
+  const dados=Object.fromEntries(new FormData(event.target).entries());
+  const resposta=await fetch("/curriculo/pdf",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(dados)
+  });
+  if(!resposta.ok)throw new Error("Não foi possível gerar o PDF. Verifique os dados e tente novamente.");
+  const tipo=resposta.headers.get("content-type")||"";
+  if(!tipo.includes("application/pdf"))throw new Error("O servidor não retornou um arquivo PDF.");
+  const arquivo=await resposta.blob();
+  const url=URL.createObjectURL(arquivo);
+  const link=document.createElement("a");
+  link.href=url;link.download="meu-curriculo.pdf";
+  document.body.appendChild(link);link.click();link.remove();
+  URL.revokeObjectURL(url);
+  mensagemPDF.textContent="Currículo gerado com sucesso!";
+  mensagemPDF.className="sucesso";
+ }catch(e){
+  console.error(e);mensagemPDF.textContent=e.message||"Erro ao gerar currículo.";
+  mensagemPDF.className="erro";
+ }finally{botao.disabled=false;botao.textContent="📄 Gerar meu currículo em PDF";}
+};
 
 carregarVagas();
-
 </script>
-
 </body>
 </html>
