@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102D50">
+
+<title>Emprego Fácil</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #172b45;
+}
+
+header {
+    background: #102d50;
+    color: white;
+    padding: 22px 18px;
+}
+
+.topo {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.hero {
+    background: linear-gradient(135deg, #102d50, #2563eb);
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #dbeafe;
+    margin-bottom: 24px;
+}
+
+.busca {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    gap: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d7dfeb;
+    border-radius: 9px;
+    font-size: 15px;
+    outline-color: #2563eb;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 18px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.busca button {
+    background: #f59e0b;
+    color: #172b45;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 28px 18px;
+}
+
+h2 {
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.recursos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px #0000000b;
+}
+
+.card .icone {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.vaga {
+    background: white;
+    padding: 19px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #e4eaf2;
+}
+
+.vaga h3 {
+    margin-bottom: 9px;
+}
+
+.vaga p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.formulario {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-top: 30px;
+}
+
+.formulario input,
+.formulario select {
+    margin-bottom: 12px;
+}
+
+.formulario button {
+    width: 100%;
+}
+
+#mensagem {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #15803d;
+}
+
+footer {
+    background: #102d50;
+    color: #dbeafe;
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    .recursos {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .busca {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="topo">
+        <div class="logo">💼 Emprego <span>Fácil</span></div>
+        <div>Brasil</div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Seu próximo emprego começa aqui!</h1>
+    <p>Encontre oportunidades e prepare seu currículo gratuitamente.</p>
+
+    <div class="busca">
+        <input id="pesquisa" placeholder="Qual profissão você procura?">
+        <button onclick="buscarVagas()">Buscar vagas</button>
+    </div>
+</section>
+
+<main class="container">
+
+    <h2>O que você precisa?</h2>
+
+    <section class="recursos">
+
+        <div class="card">
+            <div class="icone">📄</div>
+            <h3>Criar currículo</h3>
+            <p>Prepare seu currículo profissional de maneira simples.</p>
+        </div>
+
+        <div class="card">
+            <div class="icone">🔎</div>
+            <h3>Encontrar emprego</h3>
+            <p>Pesquise oportunidades por profissão e cidade.</p>
+        </div>
+
+        <div class="card">
+            <div class="icone">🎓</div>
+            <h3>Primeiro emprego</h3>
+            <p>Comece sua carreira com orientações profissionais.</p>
+        </div>
+
+    </section>
+
+    <h2>Oportunidades de emprego</h2>
+
+    <div id="listaVagas">
+        <p>Carregando oportunidades...</p>
+    </div>
+
+    <section class="formulario" id="curriculo">
+
+        <h2>Monte seu currículo</h2>
+
+        <p style="color:#64748b;margin-bottom:18px">
+            Preencha seus dados para começar.
+        </p>
+
+        <form id="formCurriculo">
+
+            <input name="nome" placeholder="Nome completo" required>
+
+            <input name="telefone" placeholder="Telefone" required>
+
+            <input name="cidade" placeholder="Cidade" required>
+
+            <input name="profissao" placeholder="Profissão desejada" required>
+
+            <select name="escolaridade" required>
+                <option value="">Escolaridade</option>
+                <option>Ensino fundamental incompleto</option>
+                <option>Ensino fundamental completo</option>
+                <option>Ensino médio incompleto</option>
+                <option>Ensino médio completo</option>
+                <option>Ensino superior incompleto</option>
+                <option>Ensino superior completo</option>
+            </select>
+
+            <input name="experiencia"
+                   placeholder="Experiência profissional ou sem experiência"
+                   required>
+
+            <button type="submit">Enviar meus dados</button>
+
+            <div id="mensagem"></div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Emprego Fácil</p>
+    <p>Conectando pessoas a oportunidades.</p>
+</footer>
+
+<script>
+let todasVagas = [];
+
+async function carregarVagas() {
+    const lista = document.getElementById("listaVagas");
+
+    try {
+        const resposta = await fetch("/vagas");
+
+        if (!resposta.ok) throw new Error();
+
+        todasVagas = await resposta.json();
+
+        mostrarVagas(todasVagas);
+
+    } catch (erro) {
+        lista.innerHTML = "<p>Não foi possível carregar as vagas.</p>";
+    }
+}
+
+function mostrarVagas(vagas) {
+    const lista = document.getElementById("listaVagas");
+
+    if (!vagas.length) {
+        lista.innerHTML = "<p>Nenhuma oportunidade encontrada.</p>";
+        return;
+    }
+
+    lista.innerHTML = vagas.map(vaga => `
+        <div class="vaga">
+            <h3>${vaga.cargo}</h3>
+            <p>📍 ${vaga.cidade}</p>
+            <p>💼 ${vaga.tipo}</p>
+        </div>
+    `).join("");
+}
+
+function buscarVagas() {
+    const termo = document.getElementById("pesquisa")
+        .value.toLowerCase().trim();
+
+    const filtradas = todasVagas.filter(vaga =>
+        vaga.cargo.toLowerCase().includes(termo) ||
+        vaga.cidade.toLowerCase().includes(termo)
+    );
+
+    mostrarVagas(filtradas);
+}
+
+document.getElementById("formCurriculo")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const mensagem = document.getElementById("mensagem");
+    const botao = this.querySelector("button");
+
+    const dados = Object.fromEntries(
+        new FormData(this).entries()
+    );
+
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+
+    try {
+        const resposta = await fetch("/curriculo", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dados)
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) throw new Error();
+
+        mensagem.textContent = resultado.mensagem;
+        this.reset();
+
+    } catch (erro) {
+        mensagem.textContent =
+            "Não foi possível enviar. Tente novamente.";
+    }
+
+    botao.disabled = false;
+    botao.textContent = "Enviar meus dados";
+});
+
+carregarVagas();
+</script>
+
+</body>
+</html>
