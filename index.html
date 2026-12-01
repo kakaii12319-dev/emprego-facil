@@ -256,7 +256,6 @@ footer {
 
 <main class="container">
 
-    <!-- LOGIN E CADASTRO -->
     <section class="auth-box">
 
         <h2>Entre ou crie sua conta</h2>
@@ -421,14 +420,12 @@ import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     GoogleAuthProvider,
-    signInWithRedirect,
-    getRedirectResult,
+    signInWithPopup,
     onAuthStateChanged,
     signOut,
     sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-// CONFIGURAÇÃO DO FIREBASE
 const firebaseConfig = {
     apiKey: "AIzaSyA7wsveRzzrmZoDrDBFaQPrdcb3hMogMRQ",
     authDomain: "emprego-facil-a1126.firebaseapp.com",
@@ -442,6 +439,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+    prompt: "select_account"
+});
 
 const emailInput = document.getElementById("email");
 const senhaInput = document.getElementById("senha");
@@ -474,13 +475,22 @@ function traduzirErro(erro) {
             "Senha incorreta.",
 
         "auth/popup-blocked":
-            "O navegador bloqueou a janela de login.",
+            "O navegador bloqueou a janela de login. Permita pop-ups e tente novamente.",
+
+        "auth/popup-closed-by-user":
+            "A janela de login foi fechada antes de concluir.",
 
         "auth/unauthorized-domain":
             "Este domínio não está autorizado no Firebase.",
 
         "auth/network-request-failed":
             "Falha na conexão. Verifique sua internet.",
+
+        "auth/operation-not-allowed":
+            "O login com Google não está ativado no Firebase.",
+
+        "auth/account-exists-with-different-credential":
+            "Já existe uma conta com esse e-mail usando outro método de acesso.",
 
         "auth/too-many-requests":
             "Muitas tentativas. Aguarde um pouco e tente novamente."
@@ -491,7 +501,7 @@ function traduzirErro(erro) {
         "Ocorreu um erro. Tente novamente.";
 }
 
-// CADASTRO COM E-MAIL E SENHA
+// CADASTRO
 document.getElementById("botaoCadastrar")
 .addEventListener("click", async () => {
 
@@ -523,14 +533,11 @@ document.getElementById("botaoCadastrar")
 
     } catch (erro) {
 
-        mostrarMensagemAuth(
-            traduzirErro(erro),
-            "erro"
-        );
+        mostrarMensagemAuth(traduzirErro(erro), "erro");
     }
 });
 
-// LOGIN COM E-MAIL E SENHA
+// LOGIN COM E-MAIL
 document.getElementById("botaoEntrar")
 .addEventListener("click", async () => {
 
@@ -562,26 +569,26 @@ document.getElementById("botaoEntrar")
 
     } catch (erro) {
 
-        mostrarMensagemAuth(
-            traduzirErro(erro),
-            "erro"
-        );
+        mostrarMensagemAuth(traduzirErro(erro), "erro");
     }
 });
 
-// LOGIN COM GOOGLE
+// LOGIN COM GOOGLE - POPUP
 document.getElementById("botaoGoogle")
 .addEventListener("click", async () => {
 
     try {
 
-        mostrarMensagemAuth(
-            "Abrindo o acesso com Google..."
-        );
+        mostrarMensagemAuth("Conectando com Google...");
 
-        await signInWithRedirect(
+        const resultado = await signInWithPopup(
             auth,
             googleProvider
+        );
+
+        mostrarMensagemAuth(
+            "Login Google realizado com sucesso!",
+            "sucesso"
         );
 
     } catch (erro) {
@@ -593,20 +600,7 @@ document.getElementById("botaoGoogle")
     }
 });
 
-// RESULTADO DO LOGIN GOOGLE APÓS REDIRECIONAMENTO
-try {
-
-    await getRedirectResult(auth);
-
-} catch (erro) {
-
-    mostrarMensagemAuth(
-        traduzirErro(erro),
-        "erro"
-    );
-}
-
-// RECUPERAR SENHA
+// RECUPERAÇÃO DE SENHA
 document.getElementById("botaoRecuperar")
 .addEventListener("click", async () => {
 
@@ -631,10 +625,7 @@ document.getElementById("botaoRecuperar")
 
     } catch (erro) {
 
-        mostrarMensagemAuth(
-            traduzirErro(erro),
-            "erro"
-        );
+        mostrarMensagemAuth(traduzirErro(erro), "erro");
     }
 });
 
@@ -653,14 +644,11 @@ document.getElementById("botaoSair")
 
     } catch (erro) {
 
-        mostrarMensagemAuth(
-            traduzirErro(erro),
-            "erro"
-        );
+        mostrarMensagemAuth(traduzirErro(erro), "erro");
     }
 });
 
-// ACOMPANHAR USUÁRIO CONECTADO
+// ESTADO DA CONTA
 onAuthStateChanged(auth, (usuario) => {
 
     const formulario = document.getElementById("formAuth");
