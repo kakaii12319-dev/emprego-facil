@@ -1095,6 +1095,7 @@ const seletorTipo = document.getElementById("tipoConta");
 
 let tipoContaAtual = null;
 let todasVagas = [];
+let carregamentoVagas = null;
 let carregandoNovoCadastro = false;
 
 function mostrarMensagemAuth(texto, tipo = "") {
@@ -2592,19 +2593,39 @@ function mostrarVagas(vagas) {
 
 // BUSCAR VAGAS
 
-window.buscarVagas = function() {
+window.buscarVagas = async function() {
 
-    const termo = document.getElementById("pesquisa")
-        .value.toLowerCase().trim();
+    const campo = document.getElementById("pesquisa");
+    const lista = document.getElementById("listaVagas");
+    const termo = normalizarBusca(campo.value);
+
+    // Aguarda a busca inicial terminar antes de filtrar.
+    if (carregamentoVagas) {
+        lista.textContent = "Buscando oportunidades...";
+        await carregamentoVagas;
+    }
 
     const filtradas = todasVagas.filter(vaga =>
-        String(vaga.cargo || "").toLowerCase().includes(termo) ||
-        String(vaga.cidade || "").toLowerCase().includes(termo) ||
-        String(vaga.empresaNome || "").toLowerCase().includes(termo)
+        normalizarBusca(vaga.cargo).includes(termo) ||
+        normalizarBusca(vaga.cidade).includes(termo) ||
+        normalizarBusca(vaga.empresaNome).includes(termo)
     );
 
     mostrarVagas(filtradas);
+
+    document.getElementById("tituloVagas").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 };
+
+function normalizarBusca(texto) {
+    return String(texto || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\\u0300-\\u036f]/g, "");
+}
 
 // GERADOR DE CURRÍCULO PDF
 
@@ -2689,7 +2710,7 @@ document.getElementById("formCurriculo")
 
 // INICIALIZAÇÃO
 
-carregarVagas();
+carregamentoVagas = carregarVagas();
 
 </script>
 
