@@ -827,11 +827,15 @@ footer { margin-top: 18px; padding: 34px 20px; background: #0b2340; line-height:
 
         </div>
 
+        <div class="card" style="margin-top:16px">
+            <h3>📨 Candidatos às minhas vagas</h3>
+            <p id="resumoCandidaturasEmpresa">Carregando candidaturas...</p>
+            <div id="listaCandidaturasEmpresa" aria-live="polite"></div>
+        </div>
         <div class="aviso">
-            Neste momento, a empresa pode publicar e gerenciar
-            suas próprias vagas. A visualização dos dados dos
-            candidatos inscritos será adicionada em uma etapa
-            futura, com permissões específicas de segurança.
+            Os dados profissionais são exibidos somente para a empresa responsável pela vaga.
+            A leitura e a atualização das candidaturas dependem das regras de segurança do Firestore
+            descritas no arquivo FIRESTORE_RULES_CANDIDATURAS.md.
         </div>
 
     </section>
@@ -1066,7 +1070,8 @@ import {
     getDocs,
     query,
     where,
-    deleteDoc
+    deleteDoc,
+    updateDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1522,6 +1527,7 @@ async function aplicarInterface(usuario, tipo) {
 
         await carregarPerfilEmpresa(usuario);
         await carregarMinhasVagas(usuario);
+        await carregarCandidaturasEmpresa(usuario);
     }
 }
 
@@ -1729,36 +1735,41 @@ async function carregarMinhasCandidaturas(usuario) {
     lista.replaceChildren();
 
     try {
+        const [atuais, antigas] = await Promise.all([
+            getDocs(query(
+                collection(db, "candidaturas"),
+                where("candidatoId", "==", usuario.uid)
+            )),
+            getDocs(collection(db, "usuarios", usuario.uid, "candidaturas"))
+        ]);
 
-        const referencia = collection(
-            db,
-            "usuarios",
-            usuario.uid,
-            "candidaturas"
-        );
+        const registros = [];
+        atuais.forEach(d => registros.push({ id:d.id, dados:d.data(), nova:true }));
+        antigas.forEach(d => registros.push({ id:d.id, dados:d.data(), nova:false }));
 
-        const resultado = await getDocs(referencia);
-
-        if (resultado.empty) {
+        if (!registros.length) {
             resumo.textContent = "Você ainda não se candidatou a nenhuma vaga.";
             return;
         }
 
-        resumo.textContent =
-            "Você tem " + resultado.size +
-            (resultado.size === 1
-                ? " candidatura registrada."
-                : " candidaturas registradas.");
+        resumo.textContent = "Você tem " + registros.length +
+            (registros.length === 1 ? " candidatura registrada." : " candidaturas registradas.");
 
-        resultado.forEach((documento) => {
+        registros.sort((a,b) => {
+            const ta = a.dados.criadoEm?.toMillis?.() || 0;
+            const tb = b.dados.criadoEm?.toMillis?.() || 0;
+            return tb - ta;
+        });
 
-            const dados = documento.data();
-
+        registros.forEach(({dados}) => {
             const item = document.createElement("div");
             item.className = "candidatura-item";
 
             const cargo = document.createElement("strong");
             cargo.textContent = dados.cargo || "Vaga";
+
+            const empresa = document.createElement("p");
+            empresa.textContent = "🏢 " + (dados.empresaNome || "Empresa não informada");
 
             const cidade = document.createElement("p");
             cidade.textContent = "📍 " + (dados.cidade || "Cidade não informada");
@@ -1768,18 +1779,15 @@ async function carregarMinhasCandidaturas(usuario) {
 
             const status = document.createElement("p");
             status.className = "status-candidatura";
-            status.textContent = "Status: " + (dados.status || "Registrada");
+            status.textContent = "Status: " + (dados.status || "Candidatura registrada");
 
-            item.append(cargo, cidade, tipo, status);
+            item.append(cargo, empresa, cidade, tipo, status);
             lista.appendChild(item);
         });
 
     } catch (erro) {
-
         console.error("Erro ao carregar candidaturas:", erro);
-
-        resumo.textContent =
-            "Não foi possível carregar suas candidaturas. Verifique as regras do Firestore.";
+        resumo.textContent = "Não foi possível carregar suas candidaturas. Confira as regras do Firestore.";
     }
 }
 
@@ -1788,153 +1796,214 @@ async function carregarMinhasCandidaturas(usuario) {
 async function registrarCandidatura(vaga, botao) {
 
     const usuario = auth.currentUser;
-
     if (!usuario) {
-
-        mostrarMensagemAuth(
-            "Entre na sua conta antes de se candidatar.",
-            "erro"
-        );
-
-        document.querySelector(".auth-box").scrollIntoView({
-            behavior: "smooth"
-        });
-
+        mostrarMensagemAuth("Entre na sua conta antes de se candidatar.", "erro");
+        document.querySelector(".auth-box").scrollIntoView({behavior:"smooth"});
         return;
     }
-
     if (tipoContaAtual !== "candidato") {
-
-        alert("Esta função é exclusiva para contas de candidatos. Entre como candidato para se candidatar.");
-
+        alert("Esta função é exclusiva para contas de candidatos.");
         return;
     }
-
     if (!vaga || !vaga.cargo || !vaga.cidade) {
         alert("Não foi possível identificar os dados desta vaga.");
         return;
     }
 
     const textoOriginal = botao.textContent;
-
     botao.disabled = true;
     botao.textContent = "Verificando...";
 
     try {
-
-        const perfilReferencia = doc(
-            db,
-            "usuarios",
-            usuario.uid
-        );
-
-        const perfilResultado = await getDoc(perfilReferencia);
-
+        const perfilResultado = await getDoc(doc(db, "usuarios", usuario.uid));
         if (!perfilResultado.exists()) {
-
             alert("Complete e salve seu perfil antes de se candidatar.");
-
-            document.getElementById("perfilBox").scrollIntoView({
-                behavior: "smooth"
-            });
-
+            document.getElementById("perfilBox").scrollIntoView({behavior:"smooth"});
             return;
         }
 
         const perfil = perfilResultado.data();
-
-        if (
-            !perfil.nome ||
-            !perfil.telefone ||
-            !perfil.cidade ||
-            !perfil.profissao
-        ) {
-
+        if (!perfil.nome || !perfil.telefone || !perfil.cidade || !perfil.profissao) {
             alert("Complete seus dados profissionais antes de se candidatar.");
+            document.getElementById("perfilBox").scrollIntoView({behavior:"smooth"});
+            return;
+        }
 
-            document.getElementById("perfilBox").scrollIntoView({
-                behavior: "smooth"
+        const normalizar = texto => String(texto || "").trim().toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const vagaId = vaga.origem === "firestore" ? vaga.id :
+            [normalizar(vaga.cargo),normalizar(vaga.cidade),normalizar(vaga.tipo)].join("|");
+
+        if (vaga.origem === "firestore" && vaga.empresaId) {
+            const candidaturasDoCandidato = await getDocs(query(
+                collection(db, "candidaturas"),
+                where("candidatoId", "==", usuario.uid)
+            ));
+            const jaSeInscreveu = candidaturasDoCandidato.docs.some(documento =>
+                documento.data().vagaId === vagaId
+            );
+            if (jaSeInscreveu) {
+                alert("Você já se candidatou a esta vaga.");
+                botao.textContent = "Já se candidatou";
+                return;
+            }
+
+            botao.textContent = "Enviando candidatura...";
+            await addDoc(collection(db, "candidaturas"), {
+                vagaId,
+                empresaId: vaga.empresaId,
+                empresaNome: vaga.empresaNome || "",
+                candidatoId: usuario.uid,
+                nomeCandidato: perfil.nome,
+                emailCandidato: usuario.email || "",
+                telefoneCandidato: perfil.telefone,
+                cidadeCandidato: perfil.cidade,
+                profissaoCandidato: perfil.profissao,
+                escolaridadeCandidato: perfil.escolaridade || "",
+                experienciaCandidato: perfil.experiencia || "",
+                cargo: String(vaga.cargo),
+                cidade: String(vaga.cidade),
+                tipo: String(vaga.tipo || "Não informado"),
+                status: "Recebida",
+                criadoEm: serverTimestamp(),
+                atualizadoEm: serverTimestamp()
             });
-
-            return;
+        } else {
+            // Vagas demonstrativas não pertencem a uma empresa cadastrada.
+            const referencia = collection(db, "usuarios", usuario.uid, "candidaturas");
+            const duplicadas = await getDocs(query(referencia, where("vagaId","==",vagaId)));
+            if (!duplicadas.empty) {
+                alert("Você já se candidatou a esta vaga.");
+                botao.textContent = "Já se candidatou";
+                return;
+            }
+            botao.textContent = "Registrando...";
+            await addDoc(referencia, {
+                vagaId,
+                origemVaga: "demonstracao",
+                cargo: String(vaga.cargo),
+                cidade: String(vaga.cidade),
+                tipo: String(vaga.tipo || "Não informado"),
+                status: "Candidatura registrada",
+                nomeCandidato: perfil.nome,
+                emailCandidato: usuario.email || "",
+                criadoEm: serverTimestamp()
+            });
         }
-
-        const normalizar = texto =>
-            String(texto || "")
-                .trim()
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "");
-
-        // Vagas do Firestore usam o ID real do documento.
-        // Vagas demonstrativas usam uma identificação pelo cargo/cidade/tipo.
-
-        const vagaId = vaga.origem === "firestore"
-            ? vaga.id
-            : [
-                normalizar(vaga.cargo),
-                normalizar(vaga.cidade),
-                normalizar(vaga.tipo)
-            ].join("|");
-
-        const candidaturasReferencia = collection(
-            db,
-            "usuarios",
-            usuario.uid,
-            "candidaturas"
-        );
-
-        const consultaDuplicada = query(
-            candidaturasReferencia,
-            where("vagaId", "==", vagaId)
-        );
-
-        const duplicadas = await getDocs(consultaDuplicada);
-
-        if (!duplicadas.empty) {
-
-            alert("Você já se candidatou a esta vaga.");
-
-            botao.textContent = "Já se candidatou";
-            return;
-        }
-
-        botao.textContent = "Registrando...";
-
-        await addDoc(candidaturasReferencia, {
-
-            vagaId: vagaId,
-            origemVaga: vaga.origem || "demonstracao",
-            cargo: String(vaga.cargo),
-            cidade: String(vaga.cidade),
-            tipo: String(vaga.tipo || "Não informado"),
-            status: "Candidatura registrada",
-            nomeCandidato: perfil.nome,
-            emailCandidato: usuario.email || "",
-            criadoEm: serverTimestamp()
-
-        });
 
         alert("Sua candidatura foi registrada com sucesso!");
-
-        botao.textContent = "Candidatura registrada";
-
+        botao.textContent = "Candidatura enviada";
         await carregarMinhasCandidaturas(usuario);
 
     } catch (erro) {
-
         console.error("Erro ao registrar candidatura:", erro);
-
-        alert(
-            "Não foi possível registrar sua candidatura. " +
-            "Verifique sua conexão e as regras do Firestore."
-        );
-
+        alert("Não foi possível registrar sua candidatura. Confira as regras de segurança do Firestore.");
         botao.textContent = textoOriginal;
-
     } finally {
-
         botao.disabled = false;
+    }
+}
+
+// CARREGAR CANDIDATURAS RECEBIDAS PELA EMPRESA
+
+async function carregarCandidaturasEmpresa(usuario) {
+    const resumo = document.getElementById("resumoCandidaturasEmpresa");
+    const lista = document.getElementById("listaCandidaturasEmpresa");
+    lista.replaceChildren();
+    resumo.textContent = "Carregando candidaturas recebidas...";
+
+    if (!usuario || tipoContaAtual !== "empresa") {
+        resumo.textContent = "Entre como empresa para visualizar os candidatos.";
+        return;
+    }
+
+    try {
+        const resultado = await getDocs(query(
+            collection(db, "candidaturas"),
+            where("empresaId", "==", usuario.uid)
+        ));
+
+        if (resultado.empty) {
+            resumo.textContent = "Nenhuma candidatura recebida ainda. Quando alguém se inscrever em uma vaga sua, aparecerá aqui.";
+            return;
+        }
+
+        resumo.textContent = resultado.size +
+            (resultado.size === 1 ? " candidatura recebida." : " candidaturas recebidas.");
+
+        const registros = [];
+        resultado.forEach(documento => registros.push({id:documento.id,dados:documento.data()}));
+        registros.sort((a,b) => (b.dados.criadoEm?.toMillis?.() || 0) - (a.dados.criadoEm?.toMillis?.() || 0));
+
+        registros.forEach(({id,dados}) => {
+            const item = document.createElement("article");
+            item.className = "candidatura-item";
+
+            const nome = document.createElement("strong");
+            nome.textContent = dados.nomeCandidato || "Candidato";
+
+            const cargo = document.createElement("p");
+            cargo.textContent = "📌 Vaga: " + (dados.cargo || "Não informada");
+
+            const cidade = document.createElement("p");
+            cidade.textContent = "📍 " + (dados.cidadeCandidato || "Cidade não informada");
+
+            const profissao = document.createElement("p");
+            profissao.textContent = "🎯 " + (dados.profissaoCandidato || "Profissão não informada");
+
+            const contato = document.createElement("p");
+            contato.textContent = "✉️ " + (dados.emailCandidato || "E-mail não informado") +
+                " · ☎️ " + (dados.telefoneCandidato || "Telefone não informado");
+
+            const escolaridade = document.createElement("p");
+            escolaridade.textContent = "🎓 " + (dados.escolaridadeCandidato || "Escolaridade não informada");
+
+            const experiencia = document.createElement("p");
+            experiencia.textContent = "Experiência: " + (dados.experienciaCandidato || "Não informada");
+
+            const status = document.createElement("p");
+            status.className = "status-candidatura";
+            status.textContent = "Status atual: " + (dados.status || "Recebida");
+
+            const seletor = document.createElement("select");
+            seletor.setAttribute("aria-label","Atualizar situação da candidatura");
+            ["Recebida","Em análise","Entrevista","Aprovada","Não selecionada"].forEach(valor => {
+                const opcao = document.createElement("option");
+                opcao.value = valor;
+                opcao.textContent = valor;
+                seletor.appendChild(opcao);
+            });
+            seletor.value = ["Recebida","Em análise","Entrevista","Aprovada","Não selecionada"].includes(dados.status)
+                ? dados.status : "Recebida";
+
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.textContent = "Salvar situação";
+            botao.addEventListener("click", async () => {
+                botao.disabled = true;
+                botao.textContent = "Salvando...";
+                try {
+                    await updateDoc(doc(db,"candidaturas",id), {
+                        status: seletor.value,
+                        atualizadoEm: serverTimestamp()
+                    });
+                    status.textContent = "Status atual: " + seletor.value;
+                    botao.textContent = "Atualizado";
+                } catch (erro) {
+                    console.error("Erro ao atualizar candidatura:",erro);
+                    alert("Não foi possível atualizar. Verifique as regras do Firestore.");
+                    botao.textContent = "Tentar novamente";
+                } finally {
+                    botao.disabled = false;
+                }
+            });
+
+            item.append(nome,cargo,cidade,profissao,contato,escolaridade,experiencia,status,seletor,botao);
+            lista.appendChild(item);
+        });
+    } catch (erro) {
+        console.error("Erro ao carregar candidaturas da empresa:",erro);
+        resumo.textContent = "Não foi possível carregar. Publique as regras de segurança indicadas no guia do projeto.";
     }
 }
 
@@ -2422,6 +2491,8 @@ onAuthStateChanged(auth, async (usuario) => {
 
         document.getElementById("publicarVagaBox").style.display = "none";
         document.getElementById("minhasVagasBox").style.display = "none";
+        document.getElementById("listaCandidaturasEmpresa").replaceChildren();
+        document.getElementById("resumoCandidaturasEmpresa").textContent = "Entre como empresa para visualizar candidaturas.";
 
         document.getElementById("formPerfil").reset();
         document.getElementById("formEmpresa").reset();
