@@ -1325,8 +1325,11 @@ document.getElementById("botaoCadastrar")
 
             await setDoc(doc(db, "empresas", usuario.uid), {
                 nome: "",
+                cnpj: "",
                 email: usuario.email || "",
                 uid: usuario.uid,
+                aprovada: false,
+                statusVerificacao: "pendente",
                 criadoEm: serverTimestamp()
             });
 
