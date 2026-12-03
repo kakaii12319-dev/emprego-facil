@@ -383,6 +383,165 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* NOVA IDENTIDADE VISUAL — ETAPA 1 */
+:root {
+    color-scheme: light;
+    --azul-900: #102d50;
+    --azul-800: #173f70;
+    --azul-600: #2563eb;
+    --azul-100: #dbeafe;
+    --texto: #172b45;
+    --muted: #64748b;
+    --fundo: #f4f7fc;
+    --borda: #e2e8f0;
+    --sombra: 0 14px 38px rgba(15, 42, 76, .08);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+    background: radial-gradient(circle at 10% 0%, #eaf2ff 0, transparent 28%), var(--fundo);
+    color: var(--texto);
+    line-height: 1.55;
+}
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 14px 20px;
+    background: rgba(16, 45, 80, .97);
+    box-shadow: 0 5px 24px rgba(15, 42, 76, .16);
+    backdrop-filter: blur(12px);
+}
+.topo { max-width: 1160px; gap: 18px; }
+.logo { font-size: 24px; letter-spacing: -.6px; white-space: nowrap; }
+.nav-principal { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+.nav-principal a {
+    color: #eaf2ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: color .2s ease;
+}
+.nav-principal a:hover { color: #93c5fd; }
+.pais-topo { color: #bfdbfe; font-size: 13px; font-weight: 700; }
+.hero {
+    padding: 76px 20px 68px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 82% 20%, rgba(96,165,250,.28), transparent 24%),
+        linear-gradient(130deg, #102d50 0%, #174a83 52%, #2563eb 100%);
+}
+.hero h1 {
+    max-width: 760px;
+    margin: 0 auto 14px;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+.hero p { max-width: 620px; margin: 0 auto 28px; font-size: 17px; line-height: 1.6; }
+.hero-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 7px 13px;
+    border: 1px solid rgba(219,234,254,.28);
+    border-radius: 999px;
+    background: rgba(255,255,255,.1);
+    color: #dbeafe;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+.busca {
+    max-width: 720px;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 18px 45px rgba(4,20,43,.24);
+}
+.busca input { min-width: 0; border: 0; box-shadow: none; }
+.busca button { min-width: 150px; border-radius: 11px; background: #f59e0b; }
+.container { max-width: 1160px; padding: 38px 22px 54px; }
+.auth-box, .perfil-box, .empresa-box, .formulario {
+    border: 1px solid rgba(226,232,240,.9);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+}
+.auth-box { max-width: 760px; margin: 0 auto 34px; }
+h2 { color: var(--azul-900); font-size: 25px; letter-spacing: -.5px; }
+h3 { color: var(--azul-900); }
+.card {
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15,42,76,.055);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,42,76,.1); }
+.recursos { gap: 18px; margin-bottom: 42px; }
+.icone { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: #eff6ff; }
+.vaga {
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15,42,76,.045);
+    transition: border-color .2s ease, transform .2s ease;
+}
+.vaga:hover { border-color: #93c5fd; transform: translateY(-2px); }
+.vaga h3 { font-size: 19px; }
+button { border-radius: 11px; transition: transform .15s ease, filter .15s ease; }
+button:hover { filter: brightness(1.04); }
+button:active { transform: translateY(1px); }
+input:focus, select:focus, textarea:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+.painel-grade .card { min-height: 190px; }
+#tituloVagas { margin-top: 16px; }
+#listaVagas { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+#listaVagas .vaga { margin: 0; }
+#listaVagas .vaga button { width: 100%; }
+footer { margin-top: 18px; padding: 34px 20px; background: #0b2340; line-height: 1.8; }
+.faixa-beneficios {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    max-width: 900px;
+    margin: -24px auto 34px;
+    position: relative;
+    z-index: 2;
+}
+.beneficio {
+    padding: 17px 18px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+.beneficio strong { display: block; color: var(--azul-900); font-size: 14px; }
+.beneficio span { color: var(--muted); font-size: 12px; }
+@media (max-width: 720px) {
+    header { padding: 13px 16px; }
+    .topo { flex-wrap: wrap; }
+    .nav-principal { order: 3; width: 100%; justify-content: center; gap: 18px; margin: 4px 0 0; }
+    .nav-principal a { font-size: 12px; }
+    .pais-topo { margin-left: auto; }
+    .hero { padding: 54px 18px 54px; }
+    .hero p { font-size: 15px; }
+    .busca { flex-direction: column; }
+    .busca button { width: 100%; }
+    .container { padding: 28px 15px 42px; }
+    .faixa-beneficios { grid-template-columns: 1fr; margin: -16px 15px 28px; }
+    #listaVagas { grid-template-columns: 1fr; }
+    .recursos { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 
@@ -391,21 +550,33 @@ footer {
 <header>
     <div class="topo">
         <div class="logo">💼 Emprego <span>Fácil</span></div>
-        <div>Brasil</div>
+        <nav class="nav-principal" aria-label="Navegação principal">
+            <a href="#tituloVagas">Encontrar vagas</a>
+            <a href="#curriculo">Meu currículo</a>
+            <a href="#painelCandidato">Área do candidato</a>
+        </nav>
+        <div class="pais-topo">BRASIL</div>
     </div>
 </header>
 
 <section class="hero">
+    <div class="hero-selo">✦ Oportunidades para todo o Brasil</div>
     <h1>Seu próximo emprego começa aqui!</h1>
-    <p>Encontre oportunidades e prepare seu currículo gratuitamente.</p>
+    <p>Encontre oportunidades, destaque seu talento e prepare seu currículo gratuitamente.</p>
 
     <div class="busca">
-        <input id="pesquisa" placeholder="Qual profissão você procura?">
+        <input id="pesquisa" placeholder="Digite profissão, empresa ou cidade" aria-label="Buscar vagas por profissão, empresa ou cidade">
         <button onclick="buscarVagas()">Buscar vagas</button>
     </div>
 </section>
 
 <main class="container">
+
+    <section class="faixa-beneficios" aria-label="Benefícios do Emprego Fácil">
+        <div class="beneficio"><strong>🔎 Encontre oportunidades</strong><span>Pesquise vagas em poucos segundos</span></div>
+        <div class="beneficio"><strong>📄 Currículo gratuito</strong><span>Prepare seu currículo em PDF</span></div>
+        <div class="beneficio"><strong>🏢 Para empresas também</strong><span>Publique oportunidades de trabalho</span></div>
+    </section>
 
     <!-- LOGIN E CADASTRO -->
 
