@@ -1835,12 +1835,14 @@ async function registrarCandidatura(vaga, botao) {
             [normalizar(vaga.cargo),normalizar(vaga.cidade),normalizar(vaga.tipo)].join("|");
 
         if (vaga.origem === "firestore" && vaga.empresaId) {
-            const duplicadas = await getDocs(query(
+            const candidaturasDoCandidato = await getDocs(query(
                 collection(db, "candidaturas"),
-                where("candidatoId", "==", usuario.uid),
-                where("vagaId", "==", vagaId)
+                where("candidatoId", "==", usuario.uid)
             ));
-            if (!duplicadas.empty) {
+            const jaSeInscreveu = candidaturasDoCandidato.docs.some(documento =>
+                documento.data().vagaId === vagaId
+            );
+            if (jaSeInscreveu) {
                 alert("Você já se candidatou a esta vaga.");
                 botao.textContent = "Já se candidatou";
                 return;
