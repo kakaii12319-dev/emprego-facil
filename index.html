@@ -542,6 +542,35 @@ footer { margin-top: 18px; padding: 34px 20px; background: #0b2340; line-height:
     *, *::before, *::after { transition-duration: .01ms !important; }
 }
 
+
+/* IDENTIDADE VISUAL — ETAPA 3 */
+:root{--brand-950:#10243d;--brand-900:#153252;--brand-700:#1f5f8b;--brand-600:#2478a8;--brand-100:#e8f3fa;--accent:#f0a43a;--ink:#172b3f;--muted:#63758a;--surface:#fff;--line:#e4ebf1;--page:#f3f7fa;--shadow:0 16px 42px rgba(16,36,61,.08)}
+body{background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:rgba(16,36,61,.97);border-bottom:1px solid rgba(255,255,255,.09)}
+.logo{font-size:25px;letter-spacing:-.8px}
+.hero{background:linear-gradient(120deg,#10243d 0%,#17466e 58%,#287da7 100%);padding:82px 20px 78px}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-1.8px;max-width:780px}
+.hero p{font-size:17px;color:#e0edf7}
+.hero-selo{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
+.container{max-width:1180px}
+.auth-box,.perfil-box,.empresa-box,.formulario{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,3vw,32px)}
+.auth-box{max-width:780px}
+h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.7px}
+.card,.vaga{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 26px rgba(16,36,61,.045)}
+.card{padding:24px}.vaga{padding:22px;margin:0}.vaga h3{font-size:20px}
+.vaga p,.card p{line-height:1.65}
+#listaVagas{gap:18px}
+button{border-radius:12px;background:var(--brand-700);min-height:46px}
+button:disabled{opacity:.48;cursor:not-allowed}
+.busca{border-radius:18px;padding:8px}.busca button{background:var(--accent);color:#1c2b39}
+input,select,textarea{border-radius:12px;border-color:#dce5ed;min-height:48px}
+textarea{min-height:120px}
+.beneficio{border-radius:17px;border-color:var(--line);box-shadow:var(--shadow)}
+.aviso{border-radius:14px}
+.aviso-aprovado{background:#eaf8f0;border-color:#b7e4c7;color:#166534}
+footer{background:#0b1c30}
+@media(max-width:720px){.hero{padding:58px 18px 62px}.hero h1{font-size:34px}.auth-box,.perfil-box,.empresa-box,.formulario{border-radius:17px;padding:20px}.card{padding:20px}.nav-principal{overflow-x:auto;white-space:nowrap}}
+
 </style>
 </head>
 
@@ -783,7 +812,7 @@ footer { margin-top: 18px; padding: 34px 20px; background: #0b2340; line-height:
 
         <h2>🏢 Painel da Empresa</h2>
 
-        <p id="empresaBoasVindas"></p>
+        <p id="empresaBoasVindas"></p><div id="empresaStatusVerificacao" class="aviso" role="status"></div>
 
         <div class="painel-grade">
 
@@ -803,12 +832,9 @@ footer { margin-top: 18px; padding: 34px 20px; background: #0b2340; line-height:
             <div class="card">
                 <div class="painel-numero">📢</div>
                 <h3>Publicar vaga</h3>
-                <p>
-                    Divulgue oportunidades para encontrar
-                    novos profissionais.
-                </p>
+                <p id="textoAcessoPublicacao">A publicação será liberada após a verificação da empresa.</p>
                 <br>
-                <button type="button" onclick="irParaPublicarVaga()">
+                <button type="button" id="botaoAbrirPublicacao" onclick="irParaPublicarVaga()">
                     Publicar uma vaga
                 </button>
             </div>
@@ -847,14 +873,20 @@ footer { margin-top: 18px; padding: 34px 20px; background: #0b2340; line-height:
         <h2>🏢 Cadastro da empresa</h2>
 
         <p>
-            Preencha os dados da sua empresa.
+            Informe os dados reais da empresa. O CNPJ será conferido antes da liberação de vagas.
         </p>
 
         <form id="formEmpresa">
 
             <input id="empresaNome"
-                   placeholder="Nome da empresa"
+                   placeholder="Razão social ou nome da empresa"
                    maxlength="120"
+                   required>
+
+            <input id="empresaCnpj"
+                   placeholder="CNPJ (14 números)"
+                   inputmode="numeric"
+                   maxlength="18"
                    required>
 
             <input id="empresaTelefone"
@@ -1102,6 +1134,10 @@ let tipoContaAtual = null;
 let todasVagas = [];
 let carregandoNovoCadastro = false;
 
+function dadosEmpresaAprovada(resultado) {
+    return resultado.exists() && resultado.data().aprovada === true;
+}
+
 function mostrarMensagemAuth(texto, tipo = "") {
     const elemento = document.getElementById("mensagemAuth");
     elemento.textContent = texto;
@@ -1214,8 +1250,11 @@ document.getElementById("botaoFinalizarCadastro")
 
             await setDoc(doc(db, "empresas", usuario.uid), {
                 nome: "",
+                cnpj: "",
                 email: usuario.email || "",
                 uid: usuario.uid,
+                aprovada: false,
+                statusVerificacao: "pendente",
                 criadoEm: serverTimestamp()
             });
 
@@ -1286,8 +1325,11 @@ document.getElementById("botaoCadastrar")
 
             await setDoc(doc(db, "empresas", usuario.uid), {
                 nome: "",
+                cnpj: "",
                 email: usuario.email || "",
                 uid: usuario.uid,
+                aprovada: false,
+                statusVerificacao: "pendente",
                 criadoEm: serverTimestamp()
             });
 
@@ -1402,8 +1444,11 @@ document.getElementById("botaoGoogle")
 
                 await setDoc(doc(db, "empresas", usuario.uid), {
                     nome: "",
+                    cnpj: "",
                     email: usuario.email || "",
                     uid: usuario.uid,
+                    aprovada: false,
+                    statusVerificacao: "pendente",
                     criadoEm: serverTimestamp()
                 });
 
@@ -2023,6 +2068,9 @@ async function carregarPerfilEmpresa(usuario) {
             document.getElementById("empresaNome").value =
                 dados.nome || "";
 
+            document.getElementById("empresaCnpj").value =
+                dados.cnpj || "";
+
             document.getElementById("empresaTelefone").value =
                 dados.telefone || "";
 
@@ -2036,9 +2084,21 @@ async function carregarPerfilEmpresa(usuario) {
                 dados.descricao || "";
         }
 
+        const aprovada = dadosEmpresaAprovada(resultado);
+        const status = document.getElementById("empresaStatusVerificacao");
+        status.textContent = aprovada
+            ? "✓ Empresa verificada. Você já pode publicar vagas."
+            : "Cadastro recebido. Aguardando conferência do CNPJ. A publicação de vagas ficará bloqueada até a aprovação.";
+        status.className = aprovada ? "aviso aviso-aprovado" : "aviso";
+
+        document.getElementById("textoAcessoPublicacao").textContent = aprovada
+            ? "Sua empresa está verificada e pode publicar oportunidades."
+            : "Aguardando aprovação do cadastro. Publicação temporariamente bloqueada.";
+        document.getElementById("botaoAbrirPublicacao").disabled = !aprovada;
+
         document.getElementById("empresaBoasVindas").textContent =
             "Bem-vindo ao painel da empresa, " +
-            (usuario.displayName || usuario.email || "empresa") + "!";
+            (dados.nome || usuario.displayName || usuario.email || "empresa") + "!";
 
     } catch (erro) {
 
@@ -2075,6 +2135,7 @@ document.getElementById("formEmpresa")
         telefone: document.getElementById("empresaTelefone").value.trim(),
         cidade: document.getElementById("empresaCidade").value.trim(),
         setor: document.getElementById("empresaSetor").value.trim(),
+        cnpj: document.getElementById("empresaCnpj").value.replace(/\D/g, ""),
         descricao: document.getElementById("empresaDescricao").value.trim(),
         email: usuario.email || "",
         uid: usuario.uid,
@@ -2083,12 +2144,13 @@ document.getElementById("formEmpresa")
 
     if (
         !dados.nome ||
+        dados.cnpj.length !== 14 ||
         !dados.telefone ||
         !dados.cidade ||
         !dados.setor
     ) {
         mostrarMensagemEmpresa(
-            "Preencha nome, telefone, cidade e ramo de atividade.",
+            "Preencha os dados e informe um CNPJ válido com 14 números.",
             "erro"
         );
         return;
@@ -2099,9 +2161,19 @@ document.getElementById("formEmpresa")
 
     try {
 
+        const empresaAtual = await getDoc(doc(db, "empresas", usuario.uid));
+        const camposEmpresa = {
+            ...dados,
+            ...(empresaAtual.exists() ? {} : {
+                aprovada: false,
+                statusVerificacao: "pendente",
+                criadoEm: serverTimestamp()
+            })
+        };
+
         await setDoc(
             doc(db, "empresas", usuario.uid),
-            dados,
+            camposEmpresa,
             { merge: true }
         );
 
@@ -2177,14 +2249,19 @@ document.getElementById("formPublicarVaga")
 
         const empresa = empresaResultado.data();
 
-        if (!empresa.nome || !empresa.cidade) {
-            throw new Error("Complete o nome e a cidade da empresa antes de publicar.");
+        if (empresa.aprovada !== true) {
+            throw new Error("Sua empresa ainda não foi verificada. Aguarde a aprovação antes de publicar vagas.");
+        }
+
+        if (!empresa.nome || !empresa.cidade || !empresa.cnpj) {
+            throw new Error("Complete os dados da empresa antes de publicar.");
         }
 
         await addDoc(collection(db, "vagas"), {
 
             empresaId: usuario.uid,
             empresaNome: empresa.nome,
+            empresaAprovada: true,
             cargo: cargo,
             cidade: cidade,
             tipo: tipo,
@@ -2393,7 +2470,17 @@ window.editarEmpresa = function() {
     });
 };
 
-window.irParaPublicarVaga = function() {
+window.irParaPublicarVaga = async function() {
+
+    const usuario = auth.currentUser;
+    if (!usuario || tipoContaAtual !== "empresa") return;
+
+    const empresa = await getDoc(doc(db, "empresas", usuario.uid));
+    if (!empresa.exists() || empresa.data().aprovada !== true) {
+        mostrarMensagemEmpresa("Sua empresa ainda está aguardando aprovação. Não é possível publicar vagas.", "erro");
+        document.getElementById("empresaBox").scrollIntoView({behavior:"smooth"});
+        return;
+    }
 
     document.getElementById("publicarVagaBox").style.display = "block";
 
@@ -2509,36 +2596,16 @@ async function carregarVagas() {
 
     lista.textContent = "Carregando oportunidades...";
 
-    let vagasDemonstracao = [];
     let vagasFirestore = [];
 
-    // Busca as vagas demonstrativas do servidor.
+    // Mostra apenas vagas publicadas por empresas aprovadas.
     try {
 
-        const resposta = await fetch("/vagas");
-
-        if (resposta.ok) {
-
-            const dados = await resposta.json();
-
-            if (Array.isArray(dados)) {
-                vagasDemonstracao = dados.map((vaga, indice) => ({
-                    ...vaga,
-                    id: "demo-" + indice,
-                    origem: "demonstracao"
-                }));
-            }
-        }
-
-    } catch (erro) {
-
-        console.error("Erro ao carregar vagas do servidor:", erro);
-    }
-
-    // Busca as vagas publicadas pelas empresas no Firestore.
-    try {
-
-        const resultado = await getDocs(collection(db, "vagas"));
+        const consulta = query(
+            collection(db, "vagas"),
+            where("empresaAprovada", "==", true)
+        );
+        const resultado = await getDocs(consulta);
 
         resultado.forEach(documento => {
 
@@ -2556,35 +2623,9 @@ async function carregarVagas() {
         console.error("Erro ao carregar vagas do Firestore:", erro);
     }
 
-    // Evita repetir uma vaga demonstrativa quando houver
-    // uma vaga publicada com o mesmo cargo e cidade.
-    const normalizar = texto =>
-        String(texto || "")
-            .trim()
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
-
-    const chavesFirestore = new Set(
-        vagasFirestore.map(vaga =>
-            normalizar(vaga.cargo) + "|" +
-            normalizar(vaga.cidade)
-        )
-    );
-
-    const demonstrativasFiltradas = vagasDemonstracao.filter(vaga => {
-
-        const chave =
-            normalizar(vaga.cargo) + "|" +
-            normalizar(vaga.cidade);
-
-        return !chavesFirestore.has(chave);
-    });
-
-    todasVagas = [
-        ...vagasFirestore,
-        ...demonstrativasFiltradas
-    ];
+    // Não mostramos vagas de demonstração. Só oportunidades reais
+    // de empresas verificadas aparecem na busca pública.
+    todasVagas = vagasFirestore;
 
     mostrarVagas(todasVagas);
 }
