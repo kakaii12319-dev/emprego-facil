@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d50">
+<title>Vagas disponíveis | Emprego Fácil</title>
+<style>
+:root{--navy:#102d50;--blue:#2563eb;--ink:#172b45;--muted:#64748b;--line:#e5eaf1;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1100px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:21px;font-weight:850;color:var(--navy);text-decoration:none;letter-spacing:-.5px}.logo span{color:var(--blue)}
+.back{color:var(--blue);font-weight:700;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:35px auto;padding:0 22px}
+.heading{margin-bottom:23px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,36px);letter-spacing:-1px;margin:7px 0;color:var(--navy)}
+.sub{color:var(--muted);margin:0}
+.search{display:flex;gap:10px;background:white;border:1px solid var(--line);border-radius:15px;padding:10px;box-shadow:0 8px 25px #102d500a;margin:22px 0 26px}
+input{min-width:0;flex:1;border:0;outline:0;padding:12px;font-size:15px;color:var(--ink)}
+button{border:0;border-radius:10px;padding:0 22px;background:var(--blue);color:white;font-weight:750;font-size:14px;cursor:pointer;min-height:46px}
+.meta{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;color:var(--muted);font-size:13px}.meta strong{color:var(--navy)}
+#lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.job{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 5px 18px #102d5008;display:flex;flex-direction:column;min-height:205px}
+.job h2{font-size:18px;line-height:1.35;margin:0 0 12px;color:var(--navy)}
+.company{font-size:13px;color:var(--muted);margin:0 0 12px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tag{background:#eff6ff;color:#1d4ed8;border-radius:30px;padding:6px 10px;font-size:12px;font-weight:700}
+.job button{margin-top:auto;width:100%;background:#eff6ff;color:#1d4ed8}
+.empty{grid-column:1/-1;background:white;border:1px dashed #cbd5e1;border-radius:15px;padding:35px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--navy);font-size:18px;margin-bottom:7px}
+footer{text-align:center;padding:30px 15px;color:#8290a3;font-size:12px}
+@media(max-width:650px){main{margin:25px auto;padding:0 15px}.top{padding:15px}.search{flex-direction:column}.search button{width:100%}#lista{grid-template-columns:1fr}.job{min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="/">Emprego <span>Fácil</span></a><a class="back" href="/">← Voltar ao início</a></div></header>
+<main>
+<section class="heading"><div class="eyebrow">Oportunidades de trabalho</div><h1>Encontre sua próxima oportunidade</h1><p class="sub">Pesquise por cargo, empresa ou cidade.</p></section>
+<form class="search" id="formBusca"><input id="termo" type="search" placeholder="Ex.: auxiliar, atendente, Sete Lagoas" aria-label="Pesquisar vagas"><button type="submit">Pesquisar vagas</button></form>
+<div class="meta"><strong id="contador">Carregando vagas...</strong><span>Emprego Fácil</span></div>
+<section id="lista" aria-live="polite"><div class="empty">Carregando oportunidades...</div></section>
+</main>
+<footer>© 2026 Emprego Fácil · Conectando pessoas a oportunidades</footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+const config={apiKey:"AIzaSyA7wsveRzzrmZoDrDBFaQPrdcb3hMogMRQ",authDomain:"emprego-facil-a1126.firebaseapp.com",projectId:"emprego-facil-a1126",storageBucket:"emprego-facil-a1126.firebasestorage.app",messagingSenderId:"891654732185",appId:"1:891654732185:web:7c2dc55c8a2526cd0ffb08"};
+const db=getFirestore(initializeApp(config));
+const norm=v=>String(v||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let vagas=[];
+const lista=document.getElementById("lista"),contador=document.getElementById("contador"),campo=document.getElementById("termo");
+campo.value=new URLSearchParams(location.search).get("q")||"";
+function render(){
+ const q=norm(campo.value);
+ const encontrados=vagas.filter(v=>[v.cargo,v.cidade,v.empresaNome,v.descricao].some(x=>norm(x).includes(q)));
+ contador.textContent=encontrados.length+" "+(encontrados.length===1?"oportunidade encontrada":"oportunidades encontradas");
+ lista.replaceChildren();
+ if(!encontrados.length){const empty=document.createElement("div");empty.className="empty";const strong=document.createElement("strong");strong.textContent="Não encontramos vagas com essa pesquisa.";const p=document.createElement("p");p.textContent="Tente outro cargo ou cidade.";empty.append(strong,p);lista.append(empty);return}
+ encontrados.forEach(v=>{
+  const card=document.createElement("article");card.className="job";
+  const title=document.createElement("h2");title.textContent=v.cargo||"Oportunidade disponível";
+  const company=document.createElement("p");company.className="company";company.textContent=v.empresaNome||"Empresa não informada";
+  const tags=document.createElement("div");tags.className="tags";
+  [v.cidade||"Cidade não informada",v.tipo||"Tipo não informado"].forEach(t=>{const el=document.createElement("span");el.className="tag";el.textContent=t;tags.append(el)});
+  const button=document.createElement("button");button.type="button";button.textContent="Entrar para se candidatar";button.addEventListener("click",()=>{location.href="/#tituloVagas"});
+  card.append(title,company,tags);
+  if(v.descricao){const desc=document.createElement("p");desc.className="company";desc.textContent=v.descricao;card.append(desc)}
+  card.append(button);lista.append(card);
+ });
+}
+document.getElementById("formBusca").addEventListener("submit",e=>{e.preventDefault();history.replaceState(null,"","/vagas.html?q="+encodeURIComponent(campo.value.trim()));render()});
+async function iniciar(){
+ let demo=[],fire=[];
+ try{const r=await fetch("/vagas");if(r.ok){const data=await r.json();if(Array.isArray(data))demo=data.map((v,i)=>({...v,id:"demo-"+i}))}}catch(e){console.error(e)}
+ try{const snap=await getDocs(collection(db,"vagas"));snap.forEach(d=>fire.push({...d.data(),id:d.id}))}catch(e){console.error("Firestore:",e)}
+ const keys=new Set(fire.map(v=>norm(v.cargo)+"|"+norm(v.cidade)));
+ vagas=[...fire,...demo.filter(v=>!keys.has(norm(v.cargo)+"|"+norm(v.cidade)))];
+ render();
+}
+document.getElementById("formBusca").addEventListener("submit",()=>{});
+iniciar();
+</script>
+</body>
+</html>
