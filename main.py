@@ -47,6 +47,11 @@ def inicio():
     return FileResponse(HTML_FILE)
 
 
+@app.get("/vagas.html")
+def pagina_resultados():
+    return FileResponse(BASE_DIR / "vagas.html")
+
+
 @app.get("/status")
 def status():
     return {
