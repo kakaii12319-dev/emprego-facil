@@ -566,7 +566,7 @@ footer { margin-top: 18px; padding: 34px 20px; background: #0b2340; line-height:
 
     <div class="busca">
         <input id="pesquisa" placeholder="Digite profissão, empresa ou cidade" aria-label="Buscar vagas por profissão, empresa ou cidade">
-        <button onclick="buscarVagas()">Buscar vagas</button>
+        <button type="button" onclick="abrirResultados()">Buscar vagas</button>
     </div>
 </section>
 
@@ -2593,31 +2593,13 @@ function mostrarVagas(vagas) {
 
 // BUSCAR VAGAS
 
-window.buscarVagas = async function() {
-
-    const campo = document.getElementById("pesquisa");
-    const lista = document.getElementById("listaVagas");
-    const termo = normalizarBusca(campo.value);
-
-    // Aguarda a busca inicial terminar antes de filtrar.
-    if (carregamentoVagas) {
-        lista.textContent = "Buscando oportunidades...";
-        await carregamentoVagas;
-    }
-
-    const filtradas = todasVagas.filter(vaga =>
-        normalizarBusca(vaga.cargo).includes(termo) ||
-        normalizarBusca(vaga.cidade).includes(termo) ||
-        normalizarBusca(vaga.empresaNome).includes(termo)
-    );
-
-    mostrarVagas(filtradas);
-
-    document.getElementById("tituloVagas").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+window.abrirResultados = function() {
+    const termo = document.getElementById("pesquisa").value.trim();
+    window.location.href = "/vagas.html?q=" + encodeURIComponent(termo);
 };
+
+// Mantém compatibilidade com chamadas antigas.
+window.buscarVagas = window.abrirResultados;
 
 function normalizarBusca(texto) {
     return String(texto || "")
