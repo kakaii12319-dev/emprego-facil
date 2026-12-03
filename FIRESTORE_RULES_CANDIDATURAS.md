@@ -15,7 +15,7 @@ match /candidaturas/{candidaturaId} {
     return request.auth != null;
   }
 
-  function vagaExisteE pertenceAEmpresa() {
+  function vagaPertenceAEmpresa() {
     return exists(/databases/$(database)/documents/vagas/$(request.resource.data.vagaId))
       && get(/databases/$(database)/documents/vagas/$(request.resource.data.vagaId)).data.empresaId
         == request.resource.data.empresaId;
@@ -25,7 +25,7 @@ match /candidaturas/{candidaturaId} {
     && request.resource.data.candidatoId == request.auth.uid
     && request.resource.data.empresaId is string
     && request.resource.data.vagaId is string
-    && vagaExisteE pertenceAEmpresa()
+    && vagaPertenceAEmpresa()
     && request.resource.data.status == 'Recebida'
     && request.resource.data.keys().hasOnly([
       'vagaId', 'empresaId', 'empresaNome',
